@@ -7,49 +7,34 @@ To import the library in your sketch use this code:
 
 The library includes the following integer constants, that corresponds to iono's pins (inputs/outputs):
 ```
-DO1
-DO2
-DO3
-DO4
-DO5
-DO6
+DO1     DO2     DO3     DO4     DO5     DO6
 
-DI1
-AV1
-AI1
+DI1     AV1     AI1
 
-DI2
-AV2
-AI2
+DI2     AV2     AI2
 
-DI3
-AV3
-AI3
+DI3     AV3     AI3
 
-DI4
-AV4
-AI4
+DI4     AV4     AI4
 
-DI5
-DI6
-AO1
+DI5     DI6     AO1
 ```
 
 and the following methods:
 
 ### Iono.read(int pin)
 This method returns the value read from the specified pin.
-If the specified pin is digital (i.e. `D01`...`D06`, `DI1`...`DI6`) the returnd value can be `HIGH` or `LOW`.
+If the specified pin is digital (i.e. `DO1`...`DO6`, `DI1`...`DI6`) the returnd value can be `HIGH` or `LOW`.
 If the specified pin is an analog voltage (i.e. `AV1`...`AV4`) the returned value is a float ranging from 0.0 to 10.0.
 If the specified pin is an analog current (i.e. `AI1`...`AI4`) the returned value is a float ranging from 0.0 to 20.0.
 
 ### Iono.write(int pin, float value)
 This method writes the passed value to the specified pin.
-If the specified pin is a digital output (i.e. `D01`...`D06`) the accepted values are `HIGH` or `LOW`.
+If the specified pin is a digital output (i.e. `DO1`...`DO6`) the accepted values are `HIGH` or `LOW`.
 If the specified pin is `AO1` the accepted values ranges from 0.0 to 10.0
 
 ### Iono.flip(int pin)
-This method switches the state of the specified digital output pin (i.e. `D01`...`D06`).
+This method switches the state of the specified digital output pin (i.e. `DO1`...`DO6`).
 
 ### Iono.subscribeDigital(int pin, unsigned long stableTime, Callback *callback);
 This method can be used to attach a callback method to the change of state of a digital input.
