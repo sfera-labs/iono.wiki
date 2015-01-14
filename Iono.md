@@ -75,3 +75,9 @@ The parameters passed to the callback function will correspond to the monitored 
 This method must be called periodically (inside the `loop()` function) if `subscribeDigital()` or `subscribeAnalog()` are used.
 
 This method checks the inputs and calls the callback functions if required.
+
+### Examples
+The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *Iono*.
+
+- **ShaveAndAHaircut** shows how to control iono's rtelays;
+- **Subscribe** shows how to use the subscribe methods to monitor inputs.
