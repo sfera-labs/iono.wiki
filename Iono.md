@@ -61,7 +61,7 @@ This method must be called periodically (inside the `loop()` function) if `subsc
 
 This method checks the inputs and calls the callback functions if required.
 
-### Examples
+## Examples
 The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *Iono*.
 
 - **ShaveAndAHaircut** shows how to control iono's rtelays;
