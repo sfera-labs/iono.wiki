@@ -1,6 +1,6 @@
 This library provides simple functions to control iono's realys and outputs and to monitor its inputs.
 
-To import the library in your skeych use this code:
+To import the library in your sketch use this code:
 ```
 #include <Iono.h>
 ```
