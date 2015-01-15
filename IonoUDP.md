@@ -14,10 +14,6 @@ Parameters:
 ### IonoUDP.process()
 This method must be called periodically (inside the `loop()` function) in order to monitor the inputs and send notifications.
 
-## Example
-Refer to the [SimpleUDP](../blob/master/IonoUDP/examples/SimpleUDP/SimpleUDP.ino) example included in the library to see how to use it.  
-To open the example from the Arduino IDE go to the menu *File* > *Examples* > *IonoUDP* > *SimpleUDP*
-
 ## Protocol
 Every time there is a stable variation on one of iono's pins, a notification is sent.
 A notification consists of 3 repetitions of an UDP packet broadcasted on the local network (i.e. sent to 255.255.255.255).  
@@ -87,3 +83,7 @@ DO1=f
 ```
 
 The library will reply "ok" upon success or "error" upon failure.
+
+## Example
+Refer to the [SimpleUDP](../blob/master/IonoUDP/examples/SimpleUDP/SimpleUDP.ino) example included in the library to see how to use it.  
+To open the example from the Arduino IDE go to the menu *File* > *Examples* > *IonoUDP* > *SimpleUDP*
