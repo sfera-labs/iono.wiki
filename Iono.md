@@ -1,4 +1,4 @@
-This library provides simple functions to control iono's realys and outputs and to monitor its inputs.
+This library provides simple functions to control iono's relays and outputs and to monitor its inputs.
 
 To import the library in your sketch use this code:
 ```
@@ -24,7 +24,7 @@ and the following methods:
 
 ### Iono.read(int pin)
 This method returns the value read from the specified pin.
-If the specified pin is digital (i.e. `DO1`...`DO6`, `DI1`...`DI6`) the returnd value can be `HIGH` or `LOW`.
+If the specified pin is digital (i.e. `DO1`...`DO6`, `DI1`...`DI6`) the returned value can be `HIGH` or `LOW`.
 If the specified pin is an analog voltage (i.e. `AV1`...`AV4`) the returned value is a float ranging from 0.0 to 10.0.
 If the specified pin is an analog current (i.e. `AI1`...`AI4`) the returned value is a float ranging from 0.0 to 20.0.
 
@@ -43,7 +43,7 @@ The `callback` parameter must point to a void function accepting two parameters:
 ```
 void myCallback(int pin, float value)
 ```
-This function will be called every time the specified pin changes state and mantains such state at least for a time equal to the `stableTime` parameter, in milliseconds.
+This function will be called every time the specified pin changes state and maintains such state at least for a time equal to the `stableTime` parameter, in milliseconds.
 The parameters passed to the callback function will correspond to the monitored pin and the value that triggered the call.
 
 ### Iono.subscribeAnalog(int pin, unsigned long stableTime, float minVariation, Callback *callback)
@@ -53,7 +53,7 @@ The `callback` parameter must point to a void function accepting two parameters:
 ```
 void myCallback(int pin, float value)
 ```
-This function will be called every time the specified pin changes value of an ammount equal or bigger than the `minVariation` parameter and mantains such difference at least for a time equal to the `stableTime` parameter, in milliseconds.
+This function will be called every time the specified pin changes value of an amount equal or bigger than the `minVariation` parameter and maintains such difference at least for a time equal to the `stableTime` parameter, in milliseconds.
 The parameters passed to the callback function will correspond to the monitored pin and the value that triggered the call.
 
 ### Iono.process()
