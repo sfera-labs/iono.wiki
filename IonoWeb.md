@@ -89,7 +89,7 @@ will return a JSON object with the following format:
 which reports the current value of iono's pins.
 
 ### /api/set
-An HTTP request to this path with a set of pairs <pin>=<val> as parameters can be used to control iono's outputs.  
+An HTTP request to this path with a set of pairs `<pin_name>=<val>` as parameters can be used to control iono's outputs.  
 Here is a few examples:
 ```
 http://192.168.0.100/api/set?DO1=1
