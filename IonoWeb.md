@@ -16,11 +16,11 @@ An occurrence of "$pin" or "$val" in the string `command` will be respectively s
 
 For instance, after calling:
 ```C++
-IonoWeb.subscribeDigital(DI1, 500, "192.168.0.100", 8080, "/foo?$pin=$val");
+IonoWeb.subscribeDigital(DI1, 500, "192.168.0.200", 8080, "/foo?$pin=$val");
 ```
 if the input `DI1` goes high and stays high for 500 ms, iono will perform a HTTP request equivalent to this:
 ```
-http://192.168.0.100:8080/foo?DI1=1
+http://192.168.0.200:8080/foo?DI1=1
 ```
 
 ### IonoWeb.subscribeAnalog(int pin, unsigned long stableTime, float minVariation, char *host, int port, char *command)
@@ -31,11 +31,11 @@ An occurrence of "$pin" or "$val" in the string `command` will be respectively s
 
 For instance, after calling:
 ```C++
-IonoWeb.subscribeAnalog(AV2, 0, 1, "192.168.0.100", 8080, "/bar?$pin=$val");
+IonoWeb.subscribeAnalog(AV2, 0, 1, "192.168.0.200", 8080, "/bar?$pin=$val");
 ```
 if the voltage on `AV2` changes of a value greater or equal to 1V (e.g. from 4V to 5.4V), iono will perform a HTTP request equivalent to this:
 ```
-http://192.168.0.100:8080/bar?AV2=5.40
+http://192.168.0.200:8080/bar?AV2=5.40
 ```
 
 ### IonoWeb.getWebServer()
@@ -101,7 +101,7 @@ For digital outputs the allowed values are '0' (low), '1' (high) or 'f' (flip th
 ### /api/subscribe
 This HTTP request must be used following this format:
 ```
-http://192.168.1.243/api/subscribe?pin=<pin_name>&st=<time>&mv=<var>&host=<host>&port=<port>&cmd=<command>
+http://192.168.0.100/api/subscribe?pin=<pin_name>&st=<time>&mv=<var>&host=<host>&port=<port>&cmd=<command>
 ```
 The above request corresponds to a call to one of the following methods, depending on the pin:
 ```C++
@@ -111,11 +111,11 @@ IonoWeb.subscribeAnalog(<pin_name>, <time>, <var>, <host>, <port>, <command>);
 
 For instance, after making this request:
 ```
-http://192.168.0.100/api/subscribe?pin=DI1&st=500&host=192.168.0.242&port=8080&cmd=/foo?$pin=$val
+http://192.168.0.100/api/subscribe?pin=DI1&st=500&host=192.168.0.200&port=8080&cmd=/foo?$pin=$val
 ```
 every time the input DI1 will go high and stay high for 500ms the following request will be triggered:
 ```
-http://192.168.0.242:8080/foo?DI1=1
+http://192.168.0.200:8080/foo?DI1=1
 ```
 
 ## Examples
