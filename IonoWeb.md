@@ -123,4 +123,13 @@ The library folder includes some examples that can be opened directly from the A
 
 - [API](../blob/master/IonoWeb/examples/API/API.ino) shows how to use the HTTP API;
 - [Subscribe](../blob/master/IonoWeb/examples/Subscribe/Subscribe.ino) shows how to use the subscribe methods to monitor inputs;
-- [WebApp](../blob/master/IonoWeb/examples/WebApp/WebApp.ino) implements a complete Web application to control, monitor and configure iono.
+- [WebApp](../blob/master/IonoWeb/examples/WebApp/WebApp.ino) implements a complete Web application to control, monitor and configure iono. See next paragraph for more details.
+
+### WebApp
+To access the Web interface provided by this sketch, open a browser and go to http://192.168.0.100/
+
+The six switches DO1 ... DO6 control the corresponding iono's relays; the table shows the current state of its inputs and the AO1 field can be used to change the voltage of the analog output.
+
+To access the configuration panel, click on the icon on the top-right corner. Here it will be possible to modify iono's configuration (IP, DNS, Gateway, Subnet, MAC address and password to access the Web interface).
+
+Moreover, this sketch provides for a procedure to reset iono's configuration. To this end power off iono, short-circuit pins RX and TX and power it back on. Now go to http://192.168.0.100/, set the new configuration and remove the short-circuit.
