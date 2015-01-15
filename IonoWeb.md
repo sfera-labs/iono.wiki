@@ -86,10 +86,10 @@ will return a JSON object with the following format:
     }
 }
 ```
-which reports that current value of iono's pins.
+which reports the current value of iono's pins.
 
 ### /api/set
-An HTTP request to this path with a set of pairs <pin>=<val> as parameters can be used to control iono's outputs.
+An HTTP request to this path with a set of pairs <pin>=<val> as parameters can be used to control iono's outputs.  
 Here is a few examples:
 ```
 http://192.168.0.100/api/set?DO1=1
@@ -115,7 +115,7 @@ http://192.168.0.100/api/subscribe?pin=DI1&st=500&host=192.168.0.242&port=8080&c
 ```
 every time the input DI1 will go high and stay high for 500ms the following request will be triggered:
 ```
-http://192.168.1.242:8080/foo?DI1=1
+http://192.168.0.242:8080/foo?DI1=1
 ```
 
 ## Examples
