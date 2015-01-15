@@ -109,11 +109,14 @@ IonoWeb.subscribeDigital(<pin_name>, <time>, <host>, <port>, <command>);
 IonoWeb.subscribeAnalog(<pin_name>, <time>, <var>, <host>, <port>, <command>);
 ```
 
-For instance, after making this request
+For instance, after making this request:
 ```
 http://192.168.0.100/api/subscribe?pin=DI1&st=500&host=192.168.0.242&port=8080&cmd=/foo?$pin=$val
 ```
-
+every time the input DI1 will go high and stay high for 500ms the following request will be triggered:
+```
+http://192.168.1.242:8080/foo?DI1=1
+```
 
 ## Examples
 The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *IonoWeb*.
