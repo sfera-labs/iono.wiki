@@ -15,7 +15,7 @@ After calling this method, every time the specified pin changes state and mainta
 An occurrence of "$pin" or "$val" in the string `command` will be respectively substituted by the name of the pin and its current value.
 
 For instance, after calling:
-```
+```C++
 IonoWeb.subscribeDigital(DI1, 500, "192.168.0.100", 8080, "/foo?$pin=$val");
 ```
 if the input `DI1` goes high and stays high for 500 ms, iono will perform a HTTP request equivalent to this:
@@ -30,7 +30,7 @@ After calling this method, every time the specified pin changes value of an amou
 An occurrence of "$pin" or "$val" in the string `command` will be respectively substituted by the name of the pin and its current value.
 
 For instance, after calling:
-```
+```C++
 IonoWeb.subscribeAnalog(AV2, 0, 1, "192.168.0.100", 8080, "/bar?$pin=$val");
 ```
 if the voltage on `AV2` changes of a value greater or equal to 1V (e.g. from 4V to 5.4V), iono will perform a HTTP request equivalent to this:
@@ -104,7 +104,7 @@ This HTTP request must be used following this format:
 http://192.168.1.243/api/subscribe?pin=<pin_name>&st=<time>&mv=<var>&host=<host>&port=<port>&cmd=<command>
 ```
 The above request corresponds to a call to one of the following methods, depending on the pin:
-```
+```C++
 IonoWeb.subscribeDigital(<pin_name>, <time>, <host>, <port>, <command>);
 IonoWeb.subscribeAnalog(<pin_name>, <time>, <var>, <host>, <port>, <command>);
 ```
