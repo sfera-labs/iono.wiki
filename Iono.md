@@ -1,7 +1,7 @@
 This library provides simple functions to control iono's relays and outputs and to monitor its inputs.
 
 To import the library in your sketch use this code:
-```
+```C++
 #include <Iono.h>
 ```
 
@@ -40,7 +40,7 @@ This method switches the state of the specified digital output pin (i.e. `DO1`..
 This method can be used to attach a callback method to the change of state of a digital input.
 
 The `callback` parameter must point to a void function accepting two parameters: an integer and a float; for instance:
-```
+```C++
 void myCallback(int pin, float value)
 ```
 This function will be called every time the specified pin changes state and maintains such state at least for a time equal to the `stableTime` parameter, in milliseconds.
@@ -50,7 +50,7 @@ The parameters passed to the callback function will correspond to the monitored 
 This method can be used to attach a callback method to the change of state of an analog input.
 
 The `callback` parameter must point to a void function accepting two parameters: an integer and a float; for instance:
-```
+```C++
 void myCallback(int pin, float value)
 ```
 This function will be called every time the specified pin changes value of an amount equal or bigger than the `minVariation` parameter and maintains such difference at least for a time equal to the `stableTime` parameter, in milliseconds.
