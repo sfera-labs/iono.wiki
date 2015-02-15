@@ -122,7 +122,7 @@ http://192.168.0.200:8080/foo?DI1=1
 The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *IonoWeb*.
 
 - [API](../blob/master/IonoWeb/examples/API/API.ino) shows how to use the HTTP API;
-- [Subscribe](../blob/master/IonoWeb/examples/Subscribe/Subscribe.ino) shows how to use the subscribe methods to monitor inputs;
+- [SubscribeWeb](../blob/master/IonoWeb/examples/SubscribeWeb/SubscribeWeb.ino) shows how to use the subscribe methods to monitor inputs;
 - [WebApp](../blob/master/IonoWeb/examples/WebApp/WebApp.ino) implements a complete Web application to control, monitor and configure iono. See next paragraph for more details.
 
 ### WebApp
