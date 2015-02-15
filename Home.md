@@ -1,3 +1,5 @@
+# ![iono](https://www.iono.cc/app/uploads/2015/02/logo.png)
+
 This repository includes a set of Arduino libraries to be used with iono.  
 For more details about iono visit http://www.iono.cc/
 
