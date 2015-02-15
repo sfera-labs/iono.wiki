@@ -13,7 +13,5 @@ To install these libraries in your Arduino IDE:
 Follow these links for more details on each library:
 
 - [[Iono]]
-
 - [[IonoUDP]]
-
 - [[IonoWeb]]
