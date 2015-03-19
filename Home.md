@@ -7,7 +7,7 @@ To install these libraries in your Arduino IDE:
 - Download the [latest release](../releases) of the library
 - Open the Arduino IDE
 - Go to the menu *Sketch* > *Import Library...* > *Add Library...*
-- You will be prompted to select the library. Navigate to the .zip file's location and open it.
+- You will be prompted to select the library. Navigate to the .zip file's location and open it
 - Restart the Arduino IDE
 
 Follow these links for more details on each library:
