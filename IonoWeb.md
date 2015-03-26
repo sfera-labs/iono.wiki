@@ -8,38 +8,28 @@ Start the Web server on the specified port number.
 ### IonoWeb.processRequest()
 This method must be called periodically (inside the `loop()` function) in order serve the incoming HTTP requests.
 
-### IonoWeb.subscribeDigital(int pin, unsigned long stableTime, char *host, int port, char *command)
-This method can be used to have iono make a HTTP request to a remote host whenever a digital input changes state.  
-After calling this method, every time the specified pin changes state and maintains such state at least for a time equal to `stableTime` (in milliseconds), iono will perform a HTTP request to the specified `port` of the specified `host` with the string `command` as a path:
+### IonoWeb.subscribe(unsigned long stableTime, float minVariation, char *host, int port, char *command, uint8_t mode1, uint8_t mode2, uint8_t mode3, uint8_t mode4)
+This method can be used to have iono trigger a HTTP request to a remote host whenever a pin changes state.  
+After calling this method, every time a pin changes state and it is stable for a time equal to `stableTime` (in milliseconds), iono will perform a HTTP request to the specified `port` of the specified `host`. For inputs read as voltage or current the call will be triggered only if the value changes of more than `minVariation`.  
+The parameters `mode1`...`mode4` specify how to read input 1 ... 4: a value of '1' means read as digital (i.e. `DI1`...`DI4`), '2' means read as voltage (i.e. `AV1`...`AV4`) and '3' means read as current (i.e. `AI1`...`AI4`).  
 
-An occurrence of "$pin" or "$val" in the string `command` will be respectively substituted by the name of the pin and its current value.
+The HTTP request will have the following format:
+```
+http://<host>:<port><command>?<pin>=<val>
+```
 
 For instance, after calling:
 ```C++
-IonoWeb.subscribeDigital(DI1, 500, "192.168.0.200", 8080, "/foo?$pin=$val");
+IonoWeb.subscribe(100, 0.1, "192.168.0.200", 8080, "/bar", 1, 1, 2, 3);
 ```
-if the input `DI1` goes high and stays high for 500 ms, iono will perform a HTTP request equivalent to this:
+if input `DI1` goes high and stays high for 100ms, iono will perform a HTTP request equivalent to this:
 ```
-http://192.168.0.200:8080/foo?DI1=1
+http://192.168.0.200:8080/bar?DI1=1
 ```
-
-### IonoWeb.subscribeAnalog(int pin, unsigned long stableTime, float minVariation, char *host, int port, char *command)
-This method can be used to have iono make a HTTP request to a remote host whenever an analog input changes state.  
-After calling this method, every time the specified pin changes value of an amount equal or bigger than the `minVariation` parameter and maintains such state at least for a time equal to `stableTime` (in milliseconds), iono will perform a HTTP request to the specified `port` of the specified `host` with the string `command` as a path:
-
-An occurrence of "$pin" or "$val" in the string `command` will be respectively substituted by the name of the pin and its current value.
-
-For instance, after calling:
-```C++
-IonoWeb.subscribeAnalog(AV2, 0, 1, "192.168.0.200", 8080, "/bar?$pin=$val");
+if the voltage on `AV3` changes of a value greater or equal to 0.1V (e.g. from 5.3V to 5.4V), iono will perform a HTTP request equivalent to this:
 ```
-if the voltage on `AV2` changes of a value greater or equal to 1V (e.g. from 4V to 5.4V), iono will perform a HTTP request equivalent to this:
+http://192.168.0.200:8080/bar?AV3=5.40
 ```
-http://192.168.0.200:8080/bar?AV2=5.40
-```
-
-### IonoWeb.getWebServer()
-This method can be used to obtain a reference to the underlying WebServer object.
 
 ## HTTP API
 The HTTP API provides for the following three actions:
@@ -101,21 +91,21 @@ For digital outputs the allowed values are '0' (low), '1' (high) or 'f' (flip th
 ### /api/subscribe
 This HTTP request must be used following this format:
 ```
-http://192.168.0.100/api/subscribe?pin=<pin_name>&st=<time>&mv=<var>&host=<host>&port=<port>&cmd=<command>
+http://192.168.0.100/api/subscribe?st=<time>&mv=<var>&host=<host>&port=<port>&cmd=<command>&mode1=<mode1>&mode2=[d|v|i]&mode3=[d|v|i]&mode4=[d|v|i]
 ```
-The above request corresponds to a call to one of the following methods, depending on the pin:
+The above request corresponds to a call to the following method:
 ```C++
-IonoWeb.subscribeDigital(<pin_name>, <time>, <host>, <port>, <command>);
-IonoWeb.subscribeAnalog(<pin_name>, <time>, <var>, <host>, <port>, <command>);
+IonoWeb.subscribe(<time>, <var>, <host>, <port>, <command>, <mode1>, <mode2>, <mode3>, <mode4>);
 ```
+where `<mode1>`...`<mode4>` are set to '1', '2' or '3' if the corresponding parameters are respectively set to 'd', 'v' or 'i'
 
-For instance, after making this request:
+For instance, this request:
 ```
-http://192.168.0.100/api/subscribe?pin=DI1&st=500&host=192.168.0.200&port=8080&cmd=/foo?$pin=$val
+http://192.168.1.243/api/subscribe?mv=0.1&st=100&host=192.168.0.200&port=8080&cmd=/bar&mode1=d&mode2=d&mode3=v&mode4=i
 ```
-every time the input DI1 will go high and stay high for 500ms the following request will be triggered:
-```
-http://192.168.0.200:8080/foo?DI1=1
+corresponds to a call to:
+```C++
+IonoWeb.subscribe(100, 0.1, "192.168.0.200", 8080, "/bar", 1, 1, 2, 3);
 ```
 
 ## Examples
