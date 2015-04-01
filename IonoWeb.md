@@ -108,6 +108,10 @@ corresponds to a call to:
 IonoWeb.subscribe(100, 0.1, "192.168.0.200", 8080, "/bar", 1, 1, 2, 3);
 ```
 
+The response will contain a JSON object with the current state as in [/api/state](#apistate).  
+
+The subscription will timeout after 60 seconds, so it must be renewed periodically.
+
 ## Examples
 The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *IonoWeb*.
 
