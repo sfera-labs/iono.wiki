@@ -2,13 +2,22 @@ This library provides functions to control and monitor iono ethernet via a HTTP-
 
 The library provides the following methods:
 
-### IonoWeb.begin(int port)
+### begin
+```C++
+IonoWeb.begin(int port)
+```
 Start the Web server on the specified port number.
 
-### IonoWeb.processRequest()
+### processRequest
+```C++
+IonoWeb.processRequest()
+```
 This method must be called periodically (inside the `loop()` function) in order serve the incoming HTTP requests.
 
-### IonoWeb.subscribe(unsigned long stableTime, float minVariation, char *host, int port, char *command, uint8_t mode1, uint8_t mode2, uint8_t mode3, uint8_t mode4)
+### subscribe
+```C++
+IonoWeb.subscribe(unsigned long stableTime, float minVariation, char *host, int port, char *command, uint8_t mode1, uint8_t mode2, uint8_t mode3, uint8_t mode4)
+```
 This method can be used to enable push notifications to monitor iono's state: iono will trigger a HTTP request to a remote host whenever a pin changes state.  
 After calling this method, every time a pin changes state and it is stable for a time equal to `stableTime` (in milliseconds), iono will perform a HTTP request to the specified `port` of the specified `host`. For inputs read as voltage or current the call will be triggered only if the value changes of more than `minVariation`.  
 The parameters `mode1`...`mode4` specify how to read input 1 ... 4: a value of '1' means read as digital (i.e. `DI1`...`DI4`), '2' means read as voltage (i.e. `AV1`...`AV4`) and '3' means read as current (i.e. `AI1`...`AI4`).  
