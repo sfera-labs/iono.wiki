@@ -2,7 +2,10 @@ This library provides functionalities to monitor and control a iono ethernet via
 
 The library provides the following methods:
 
-### IonoUDP.begin(const char *id, EthernetUDP Udp, unsigned int port, unsigned long stableTime, float minVariation)
+### begin
+```C++
+IonoUDP.begin(const char *id, EthernetUDP Udp, unsigned int port, unsigned long stableTime, float minVariation)
+```
 This method initializes the library.  
 Parameters:
 - **`id`**: a string identifying this iono;
@@ -11,7 +14,10 @@ Parameters:
 - **`stableTime`**: the number of milliseconds after which a variation on an input is considered stable;
 - **`minVariation`**: the minimum variation to be taken into account for analog inputs.
 
-### IonoUDP.process()
+### process
+```C++
+IonoUDP.process()
+```
 This method must be called periodically (inside the `loop()` function) in order to monitor the inputs and send notifications.
 
 ## Protocol
