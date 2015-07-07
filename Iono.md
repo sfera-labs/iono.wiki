@@ -5,7 +5,7 @@ To import the library in your sketch use this code:
 #include <Iono.h>
 ```
 
-The library includes the following `uint8_t` constants, that corresponds to iono's pins (inputs/outputs):
+The library includes the following integer constants, that corresponds to iono's pins (inputs/outputs):
 ```
 DO1     DO2     DO3     DO4     DO5     DO6
 
