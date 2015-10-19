@@ -1,4 +1,4 @@
-# ![iono](https://www.iono.cc/app/uploads/2015/02/logo.png)
+# ![iono](http://www.sferalabs.cc/wp-content/uploads/2015/09/logo2x.png)
 
 This repository includes a set of Arduino libraries and examples to be used with iono.  
 For more details about iono visit http://www.iono.cc/
