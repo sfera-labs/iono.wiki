@@ -3,7 +3,7 @@
 This repository includes a set of Arduino libraries and examples to be used with iono.  
 For more details about iono visit http://www.iono.cc/
 
-To install these libraries in your Arduino IDE:
+To install these libraries in your Arduino IDE (version 1.6.0 or newer):
 - Download the [latest release](../releases/latest) of the library
 - Open the Arduino IDE
 - Go to the menu *Sketch* > *Include Library* > *Add .ZIP Library...*
