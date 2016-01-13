@@ -5,7 +5,7 @@ For more details about iono visit http://www.iono.cc/
 
 To install these libraries in your Arduino IDE (version 1.6.0 or newer):
 - Download the [latest release](../releases/latest) of the library and unzip it
-- Make sure unzipped folder contains the three library folders _Iono_, _IonoUDP_ and _IonoWeb_
+- Make sure the unzipped folder contains the three library folders _Iono_, _IonoUDP_ and _IonoWeb_
 - Open the Arduino IDE
 - Go to the menu *Sketch* > *Include Library* > *Add .ZIP Library...*
 - You will be prompted to select the library to import; chose one of the library folders and repeat the import process for each library you want to import
