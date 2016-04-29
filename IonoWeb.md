@@ -137,6 +137,6 @@ The six switches DO1 ... DO6 control the corresponding iono's relays; the table 
 
 To access the configuration panel, click on the icon on the top-right corner. Here it will be possible to modify iono's configuration (IP, DNS, Gateway, Subnet, MAC address and password to access the Web interface).
 
-# ![iono webapp config](https://sferalabs.cc/files/iono/images/iono-webapp-config.pngg)
+# ![iono webapp config](https://sferalabs.cc/files/iono/images/iono-webapp-config.png)
 
 Moreover, this sketch provides for a procedure to reset iono's configuration. To this end, power off iono, short-circuit pins RX and TX and power it back on. Now go to http://192.168.0.100/, set the new configuration and save, wait for the process to complete and remove the short-circuit.
