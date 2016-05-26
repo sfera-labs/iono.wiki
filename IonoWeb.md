@@ -12,7 +12,7 @@ Start the Web server on the specified port number.
 ```C++
 IonoWeb.processRequest()
 ```
-This method must be called periodically (inside the `loop()` function) in order serve the incoming HTTP requests.
+This method must be called periodically (inside the `loop()` function) in order to serve the incoming HTTP requests.
 
 ### subscribe
 ```C++
