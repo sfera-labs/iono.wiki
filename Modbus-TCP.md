@@ -1,5 +1,7 @@
 This sketch implements a fully functional standard Modbus TCP server to monitor and control all I/O lines of the Iono module. The network parameters initial configuration requires the USB Serial Adapter and any serial communication application.
 
+You can find it [here](../blob/master/Iono/examples/IonoModbusTcp/IonoModbusTcp.ino).
+
 Relays
 
 |Address (decimal)|Size [bit]|Description|R/W|Functions|
@@ -37,4 +39,8 @@ Digital Inputs
 |115|1|read digital input DI5 (no de-bounce)|r|2|
 |116|1|read digital input DI6 (no de-bounce)|r|2|
 
-You can find it [here](../blob/master/Iono/examples/IonoModbusTcp/IonoModbusTcp.ino).
+Analog Inputs and Counters
+
+|Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
+|201|4|read analog voltage inputs|r|4||||
+|201|1|read analog voltage input AV1|r|4|unsigned short|0 - 10000|V/1000|
