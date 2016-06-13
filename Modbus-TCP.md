@@ -14,8 +14,8 @@ Relays
 
 Analog (PWM) Output
 
-|Address (decimal)|Dimension [word]|Description|Read/Write|Functions|Type|Range|Unit|
-|----------------:|:--------------:|-----------|:--------:|---------|----|-----|----|
+|Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
+|----------------:|:---------:|-----------|:-:|---------|----|-----|----|
 |601|1|write analog voltage output AO1|r/w|3,6|unsigned short|0 - 10000|V/1000|
 
 
