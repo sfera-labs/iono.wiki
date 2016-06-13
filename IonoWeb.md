@@ -126,4 +126,4 @@ The library folder includes some examples that can be opened directly from the A
 
 - [API](../blob/master/IonoWeb/examples/API/API.ino) shows how to use the HTTP API;
 - [SubscribeWeb](../blob/master/IonoWeb/examples/SubscribeWeb/SubscribeWeb.ino) shows how to use the subscribe methods to monitor inputs;
-- [WebApp](../blob/master/IonoWeb/examples/WebApp/WebApp.ino) implements a complete Web application to control, monitor and configure iono. See [WebApp](WebApp) for more details.
+- [WebApp](../blob/master/IonoWeb/examples/WebApp/WebApp.ino) implements a complete Web application to control, monitor and configure iono. Read [here](WebApp) for more details.
