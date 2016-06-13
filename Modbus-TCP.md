@@ -42,5 +42,5 @@ Digital Inputs
 Analog Inputs and Counters
 
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
-|201|4|read analog voltage inputs|r|4||||
+|201|4|read analog voltage inputs|r|4| | | |
 |201|1|read analog voltage input AV1|r|4|unsigned short|0 - 10000|V/1000|
