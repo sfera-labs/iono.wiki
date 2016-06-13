@@ -2,7 +2,7 @@ This sketch implements a fully functional standard Modbus TCP server to monitor 
 
 You can find it [here](../blob/master/Iono/examples/IonoModbusTcp/IonoModbusTcp.ino).
 
-Relays
+**Relays**
 
 |Address (decimal)|Size [bit]|Description|R/W|Functions|
 |----------------:|:--------:|-----------|:-:|:--------|
@@ -14,13 +14,13 @@ Relays
 |5|1|command relay 1|r/w|1,5,15|
 |6|1|command relay 1|r/w|1,5,15|
 
-Analog (PWM) Output
+**Analog (PWM) Output**
 
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
 |----------------:|:---------:|-----------|:-:|---------|----|-----|----|
 |601|1|write analog voltage output AO1|r/w|3,6|unsigned short|0 - 10000|V/1000|
 
-Digital Inputs
+**Digital Inputs**
 
 |Address (decimal)|Size [bit]|Description|R/W|Functions|
 |----------------:|:--------:|-----------|:-:|---------|
@@ -39,7 +39,7 @@ Digital Inputs
 |115|1|read digital input DI5 (no de-bounce)|r|2|
 |116|1|read digital input DI6 (no de-bounce)|r|2|
 
-Analog Inputs and Digital Counters
+**Analog Inputs and Digital Counters**
 
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
 |----------------:|:--------:|------------|:-:|---------|----|-----|----|
