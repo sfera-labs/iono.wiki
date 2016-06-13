@@ -2,8 +2,8 @@ This sketch implements a fully functional standard Modbus TCP server to monitor 
 
 Relays
 
-|Address (decimal)|Dimension [bit]|Description|Read/Write|Functions|
-|----------------:|:-------------:|-----------|:--------:|:--------|
+|Address (decimal)|Size [bit]|Description|R/W|Functions|
+|----------------:|:--------:|-----------|:-:|:--------|
 |1|6|command of output relays|r/w|1,5,15|
 |1|1|command relay 1|r/w|1,5,15|
 |2|1|command relay 1|r/w|1,5,15|
