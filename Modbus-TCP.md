@@ -39,7 +39,7 @@ Digital Inputs
 |115|1|read digital input DI5 (no de-bounce)|r|2|
 |116|1|read digital input DI6 (no de-bounce)|r|2|
 
-Analog Inputs and Counters
+Analog Inputs and Digital Counters
 
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
 |----------------:|:--------:|------------|:-:|---------|----|-----|----|
