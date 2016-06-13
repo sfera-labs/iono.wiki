@@ -1,1 +1,2 @@
+This sketch implements a fully functional standard Modbus TCP server to monitor and control all I/O lines of the Iono module.
 You can find it [here](../blob/master/Iono/examples/IonoModbusTcp/IonoModbusTcp.ino).
