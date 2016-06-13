@@ -12,4 +12,11 @@ Relays
 |5|1|command relay 1|r/w|1,5,15|
 |6|1|command relay 1|r/w|1,5,15|
 
+Analog (PWM) Output
+
+|Address (decimal)|Dimension [word]|Description|Read/Write|Functions|Type|Range|Unit|
+|----------------:|:--------------:|-----------|:--------:|---------|----|-----|----|
+|601|1|write analog voltage output AO1|r/w|3,6|unsigned short|0 - 10000|V/1000|
+
+
 You can find it [here](../blob/master/Iono/examples/IonoModbusTcp/IonoModbusTcp.ino).
