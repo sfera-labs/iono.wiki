@@ -18,5 +18,23 @@ Analog (PWM) Output
 |----------------:|:---------:|-----------|:-:|---------|----|-----|----|
 |601|1|write analog voltage output AO1|r/w|3,6|unsigned short|0 - 10000|V/1000|
 
+Digital Inputs
+
+|Address (decimal)|Size [bit]|Description|R/W|Functions|
+|----------------:|:--------:|-----------|:-:|---------|
+|101|6|read digital inputs (with de-bounce)|r|2|
+|101|1|read digital input DI1 (with de-bounce)|r|2|
+|102|1|read digital input DI2 (with de-bounce)|r|2|
+|103|1|read digital input DI3 (with de-bounce)|r|2|
+|104|1|read digital input DI4 (with de-bounce)|r|2|
+|105|1|read digital input DI5 (with de-bounce)|r|2|
+|106|1|read digital input DI6 (with de-bounce)|r|2|
+|111|6|read digital inputs (no de-bounce)|r|2|
+|111|1|read digital input DI1 (no de-bounce)|r|2|
+|112|1|read digital input DI2 (no de-bounce)|r|2|
+|113|1|read digital input DI3 (no de-bounce)|r|2|
+|114|1|read digital input DI4 (no de-bounce)|r|2|
+|115|1|read digital input DI5 (no de-bounce)|r|2|
+|116|1|read digital input DI6 (no de-bounce)|r|2|
 
 You can find it [here](../blob/master/Iono/examples/IonoModbusTcp/IonoModbusTcp.ino).
