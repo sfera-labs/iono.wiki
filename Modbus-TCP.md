@@ -44,4 +44,20 @@ Analog Inputs and Counters
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
 |----------------:|:--------:|------------|:-:|---------|----|-----|----|
 |201|4|read analog voltage inputs|r|4| | | |
-|201|1|read analog voltage input AV1|r|4|unsigned short|0 - 10000|V/1000|
+|201|1|read analog voltage input AV1|r|4|unsigned short|0-10000|V/1000|
+|202|1|read analog voltage input AV2|r|4|unsigned short|0-10000|V/1000|
+|203|1|read analog voltage input AV3|r|4|unsigned short|0-10000|V/1000|
+|204|1|read analog voltage input AV4|r|4|unsigned short|0-10000|V/1000|
+|301|4|read analog current inputs|r|4| | | |
+|301|1|read analog current input AI1|r|4|unsigned short|0-20000|mA/1000|
+|302|1|read analog current input AI2|r|4|unsigned short|0-20000|mA/1000|
+|303|1|read analog current input AI3|r|4|unsigned short|0-20000|mA/1000|
+|304|1|read analog current input AI4|r|4|unsigned short|0-20000|mA/1000|
+|1001|6|read digital inputs counters|r|4| | | |
+|1001|1|read digital input DI1 counter|r|4|unsigned short|0-65535|n/a|
+|1002|1|read digital input DI2 counter|r|4|unsigned short|0-65535|n/a|
+|1003|1|read digital input DI3 counter|r|4|unsigned short|0-65535|n/a|
+|1004|1|read digital input DI4 counter|r|4|unsigned short|0-65535|n/a|
+|1005|1|read digital input DI5 counter|r|4|unsigned short|0-65535|n/a|
+|1006|1|read digital input DI6 counter|r|4|unsigned short|0-65535|n/a|
+
