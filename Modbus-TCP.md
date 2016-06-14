@@ -13,6 +13,24 @@ When you connect to the port, the Arduino board is reset and the configuration c
 
 Press 0 to show the current network configuration, 1 to 5 to enter the MAC address, IP address, network mask, DNS address and default gateway address.
 
+```Sfera Labs Iono Ethernet (1.0) - Modbus TCP server configuration menu
+0. Print current configuration
+1. MAC address
+2. IP address
+3. Network mask
+4. DNS address
+5. Default gateway
+6. Save configuration and restart
+Type a menu number [0, 1, 2, 3, 4, 5, 6]: 0
+
+Current network configuration:
+MAC address: 90.A2.DA.0E.D5.8C
+IP address: 192.168.1.240
+Network mask: 255.255.255.0
+DNS address: 192.168.1.1
+Default gateway: 192.168.1.1
+```
+
 This sketch does not support dynamically assigned (DHCP) addresses.
 
 Press 6 to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
