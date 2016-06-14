@@ -7,6 +7,18 @@ Console
 
 The network parameters initial configuration requires the USB Serial Adapter and any serial communication application.
 
+Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino’s serial port using the Arduino USB Serial Adapter Board. You can connect this board to the serial pin-header on the Iono board.
+
+When you connect to the port, the Arduino board is reset and the configuration console is displayed.
+
+Press 0 to show the current network configuration, 1 to 5 to enter the MAC address, IP address, network mask, DNS address and default gateway address.
+
+This sketch does not support dynamically assigned (DHCP) addresses.
+
+Press 6 to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
+
+The configuration is permanently stored in the Arduino’s EEPROM memory, and retained across restarts and power cycles.
+
 Modbus address tables and functions
 ===================================
 
