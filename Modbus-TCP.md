@@ -1,6 +1,11 @@
-This sketch implements a fully functional standard Modbus TCP server to monitor and control all I/O lines of the Iono module. The network parameters initial configuration requires the USB Serial Adapter and any serial communication application.
+This sketch implements a fully functional standard Modbus TCP server to monitor and control all I/O lines of the Iono module.
 
 You can find it [here](../blob/master/Iono/examples/IonoModbusTcp/IonoModbusTcp.ino).
+
+**Console**
+The network parameters initial configuration requires the USB Serial Adapter and any serial communication application.
+
+**Modbus address tables and supported functions**
 
 **Relays**
 
@@ -18,7 +23,7 @@ Use functions Write Single Coil or Write Multiple Coils to control the relays ou
 |5|1|command relay 1|r/w|1,5,15|
 |6|1|command relay 1|r/w|1,5,15|
 
-**Analog (PWM) Output**
+**Analog (PWM) output**
 
 Use Modbus function Read Holding Registers at address 601 to read the status of the analog output AO1. The returned value is in mV, so the value range is 0 to 10000.
 
@@ -28,7 +33,7 @@ Use function Write Single Register to control the voltage output of AO1.
 |----------------:|:---------:|-----------|:-:|---------|----|-----|----|
 |601|1|write analog voltage output AO1|r/w|3,6|unsigned short|0 - 10000|V/1000|
 
-**Digital Inputs**
+**Digital inputs**
 
 Digital inputs DI1 to DI6 can be read at two different address ranges, using function Read Discrete Inputs. Reading addresses 101 to 106 returns the value of the input pins filtered with a de-bounce function. This filter has a 50 ms time constant, so that a value change is reported only after being stable for at least 50 milliseconds.
 
@@ -51,7 +56,7 @@ Reading addresses 111 to 116 returns the instantaneous value of the input pins, 
 |115|1|read digital input DI5 (no de-bounce)|r|2|
 |116|1|read digital input DI6 (no de-bounce)|r|2|
 
-**Analog Inputs and Digital Counters**
+**Analog inputs and digital counters**
 
 Use Modbus function Read Input Registers to read the values of analog inputs. Reading addresses  201 to 204 returns the voltage on AV1 to AV4 in mV, from 0 to 10000. Reading addresses  301 to 304 returns the current on AI1 to AI4 in mA/1000 (microAmperes), from 0 to 20000.
 
