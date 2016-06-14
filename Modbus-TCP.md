@@ -7,8 +7,8 @@ Console
 
 The network parameters initial configuration requires the USB Serial Adapter and any serial communication application.
 
-Modbus address tables and supported functions
-=============================================
+Modbus address tables and functions
+===================================
 
 Relays
 ------
