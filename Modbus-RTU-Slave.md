@@ -34,10 +34,15 @@ Press 4 to define the Input/Output rules. With these rules you can configure eac
 The possible rules are:
 
 F: follow - the relay is closed when input is high
+
 I: invert - the relay is closed when input is low
+
 H: flip on L>H transition - the relay is flipped at any input transition from low to high
+
 L: flip on H>L transition - the relay is flipped at any input transition from high to low
+
 T: flip on any transition - the relay is flipped at any input transition, both high to low and low to high
+
 -: no rule - no control rule set for this relay.
 
 Press 5 to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
