@@ -1,40 +1,46 @@
-This sketch implements a fully functional standard Modbus TCP server to monitor and control all I/O lines of the Iono module.
+This sketch implements a fully functional standard Modbus RTU slave to monitor and control all I/O lines of the Iono Uno module.
 
-You can find it [here](../blob/master/Iono/examples/IonoModbusTcp/IonoModbusTcp.ino).
+You can find it [here](../blob/master/Iono/examples/IonoModbusRtu/IonoModbusRtu.ino).
 
 Console
 =======
 
-The network parameters initial configuration requires the USB Serial Adapter and any serial communication application.
+The configuration console is accessed through the same serial port used for the Modbus communication.
 
-Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino’s serial port using the Arduino USB Serial Adapter Board. You can connect this board to the serial pin-header on the Iono board.
+Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino’s serial port using the Arduino USB port. You can also connect via the TTL (5V) RX/TX terminal block on the Iono Uno Module.
 
-When you connect to the port, the Arduino board is reset and the configuration console is displayed.
+When the Arduino Uno is powered-up or reset, you can enter console mode by typing five or more consecutive space characters within 15 seconds from reset. If any other character is received, Arduino will enter the normal Modbus RTU mode.
 
-Press 0 to show the current network configuration, 1 to 5 to enter the MAC address, IP address, network mask, DNS address and default gateway address.
+Press 0 to show the current configuration, 1 to 3 to enter the serial port speed, serial port parity, and the Modbus address.
 
 ```
-Sfera Labs Iono Ethernet (1.0) - Modbus TCP server configuration menu
+Sfera Labs Iono Uno (1.0) - Modbus RTU slave configuration menu
 0. Print current configuration
-1. MAC address
-2. IP address
-3. Network mask
-4. DNS address
-5. Default gateway
-6. Save configuration and restart
-Type a menu number [0, 1, 2, 3, 4, 5, 6]: 0
+1. Speed (baud)
+2. Parity
+3. Modbus device address
+4. Input/Output rules
+5. Save configuration and restart
+Type a menu number (0, 1, 2, 3, 4, 5): 0
 
-Current network configuration:
-MAC address: 90.A2.DA.0E.D5.8C
-IP address: 192.168.1.240
-Network mask: 255.255.255.0
-DNS address: 192.168.1.1
-Default gateway: 192.168.1.1
+Current configuration:
+Speed (baud): 115200
+Parity: Even
+Modbus device address: 2
+Input/Output rules: - - - - - -
 ```
 
-This sketch does not support dynamically assigned (DHCP) addresses.
+Press 4 to define the Input/Output rules. With these rules you can configure each one of the 6 digital inputs to control the corresponding output relay. The rules string consists of six characters, where the leftmost character represents the rule for DI1/DO1 and the rightmost character for DI6/DO6.
+The possible rules are:
 
-Press 6 to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
+F: follow - the relay is closed when input is high
+I: invert - the relay is closed when input is low
+H: flip on L>H transition - the relay is flipped at any input transition from low to high
+L: flip on H>L transition - the relay is flipped at any input transition from high to low
+T: flip on any transition - the relay is flipped at any input transition, both high to low and low to high
+-: no rule - no control rule set for this relay.
+
+Press 5 to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
 
 The configuration is permanently stored in the Arduino’s EEPROM memory, and retained across restarts and power cycles.
 
