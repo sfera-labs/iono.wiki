@@ -52,6 +52,10 @@ The configuration is permanently stored in the Arduino’s EEPROM memory, and re
 How to connect multiple Iono Uno Modbus slaves to the same Modbus Master
 ========================================================================
 
+The Modbus RTU sketch is particularly useful to connect multiple Iono Uno modules to a single master over one serial line. Iono Uno exposes the Arduino TX/RX serial pins on a terminal block. A resistor is inserted in series to each line for protection, but there is no line driver for either RS232 levels or the RS485 bus.
+
+Still, using a few external components and a 5V serial interface (not RS232), it is possible to connect several Iono Uno modules to a Modbus master over the same serial line. This connection should be adequate for short distances and in environments with low electromagnetic interference.
+
 Modbus address tables and functions
 ===================================
 
