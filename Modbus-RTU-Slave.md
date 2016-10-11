@@ -49,6 +49,9 @@ Press 5 to review the configuration and confirm to save it. When the new configu
 
 The configuration is permanently stored in the Arduino’s EEPROM memory, and retained across restarts and power cycles.
 
+How to connect multiple Iono Uno Modbus slaves to the same Modbus Master
+========================================================================
+
 Modbus address tables and functions
 ===================================
 
