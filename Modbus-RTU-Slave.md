@@ -56,7 +56,7 @@ The Modbus RTU sketch is particularly useful to connect multiple Iono Uno module
 
 Still, using a few external components and a 5V serial interface (not RS232), it is possible to connect several Iono Uno modules to a Modbus master over the same serial line. This connection should be adequate for short distances and in environments with low electromagnetic interference.
 
-![iono-uno-modbus-rtu-multislave](https://www.sferalabs.cc/wp-content/uploads/iono-uno-modbus-rtu-multislave.png)
+![iono-uno-modbus-rtu-multislave](https://www.sferalabs.cc/wp-content/uploads/iono-uno-modbus-rtu-multislave.png?t=1)
 
 Modbus address tables and functions
 ===================================
