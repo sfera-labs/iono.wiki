@@ -58,6 +58,10 @@ Still, using a few external components and a 5V serial interface (not RS232), it
 
 ![iono-uno-modbus-rtu-multislave](https://www.sferalabs.cc/wp-content/uploads/iono-uno-modbus-rtu-multislave.png?t=2)
 
+The pull-up resistor might not be needed if the RX line of the Modbus Master TTL serial interface has its own pull-up.      
+The values of all resistors depend on the electrical specification of the Master’s TTL interface, cable type and length. **Values provided here are only examples**.       
+The TX line of the Arduino Uno is normally high, this is why the diodes have the cathode pointing towards the TX out of Iono.
+
 Modbus address tables and functions
 ===================================
 
