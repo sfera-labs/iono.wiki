@@ -1,7 +1,7 @@
 # ![iono](https://www.sferalabs.cc/wp-content/uploads/iono.600-300x88.png)
 
 This repository includes a set of Arduino libraries and examples to be used with iono.  
-For more details about iono visit https://www.sferalabs.cc/iono/
+For more details about iono visit https://www.sferalabs.cc/iono-arduino/
 
 To install these libraries in your Arduino IDE (version 1.6.0 or newer):
 - Download the [latest release](../releases/latest) of the library and unzip it
