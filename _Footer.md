@@ -1,1 +1,1 @@
-[www.sferalabs.cc/iono](https://www.sferalabs.cc/iono/)
+[www.sferalabs.cc](https://www.sferalabs.cc)
