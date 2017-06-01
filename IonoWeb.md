@@ -40,7 +40,7 @@ if the voltage on `AV3` changes of a value greater or equal to 0.1V (e.g. from 5
 http://192.168.0.200:8080/bar?AV3=5.40
 ```
 
-## HTTP API
+## HTTP API
 The HTTP API provides for the following three actions:
 
 ### /api/state
