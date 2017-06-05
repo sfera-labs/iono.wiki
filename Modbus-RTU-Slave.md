@@ -7,9 +7,9 @@ Console
 
 The configuration console is accessed through the same serial port used for the Modbus communication.
 
-Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino’s serial port using the Arduino USB port and your preferred serial terminal program. You can also connect via the RS-485 terminal block on the Iono Uno Module.
+Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino's serial port using the Arduino USB port and your preferred serial terminal program. You can also connect via the RS-485 terminal block on the Iono Module.
 
-When the Arduino Uno is powered-up or reset, you can enter console mode by typing five or more consecutive space characters within 15 seconds from reset. If any other character is received, Arduino will enter the normal Modbus RTU mode.
+When Iono is powered-up or reset, you can enter console mode by typing five or more consecutive space characters within 15 seconds from reset. If any other character is received, Iono will enter the normal Modbus RTU mode.
 
 Press 0 to show the current configuration, 1 to 3 to enter the serial port speed, serial port
 parity, and the Modbus address
@@ -48,7 +48,7 @@ T: flip on any transition - the relay is flipped at any input transition, both h
 
 Press 5 to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
 
-The configuration is permanently stored in the Arduino’s EEPROM memory, and retained across restarts and power cycles.
+The configuration is permanently stored in the Arduino's EEPROM memory, and retained across restarts and power cycles.
 
 Modbus address tables and functions
 ===================================
@@ -56,7 +56,7 @@ Modbus address tables and functions
 Relays
 ------
 
-Use Modbus function Read Coils, at coil address 1 to 6, to read the status of the last command given to the output relays. Because the relays are latching, the status will return zero at boot, regardless of the actual position of the relays’ contacts.
+Use Modbus function Read Coils, at coil address 1 to 6, to read the status of the last command given to the output relays. Because the relays are latching, the status will return zero at boot, regardless of the actual position of the relays' contacts.
 
 Use functions Write Single Coil or Write Multiple Coils to control the relays output.
 
