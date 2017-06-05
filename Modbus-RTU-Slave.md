@@ -7,14 +7,15 @@ Console
 
 The configuration console is accessed through the same serial port used for the Modbus communication.
 
-Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino’s serial port using the Arduino USB port. You can also connect via the TTL (5V) RX/TX terminal block on the Iono Uno Module.
+Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino’s serial port using the Arduino USB port and your preferred serial terminal program. You can also connect via the RS-485 terminal block on the Iono Uno Module.
 
 When the Arduino Uno is powered-up or reset, you can enter console mode by typing five or more consecutive space characters within 15 seconds from reset. If any other character is received, Arduino will enter the normal Modbus RTU mode.
 
-Press 0 to show the current configuration, 1 to 3 to enter the serial port speed, serial port parity, and the Modbus address.
+Press 0 to show the current configuration, 1 to 3 to enter the serial port speed, serial port
+parity, and the Modbus address
 
 ```
-Sfera Labs Iono Uno (1.0) - Modbus RTU slave configuration menu
+Sfera Labs Iono Uno (2.0) - Modbus RTU slave configuration menu
 0. Print current configuration
 1. Speed (baud)
 2. Parity
@@ -48,19 +49,6 @@ T: flip on any transition - the relay is flipped at any input transition, both h
 Press 5 to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
 
 The configuration is permanently stored in the Arduino’s EEPROM memory, and retained across restarts and power cycles.
-
-How to connect multiple Iono Uno Modbus slaves to the same Modbus Master
-========================================================================
-
-The Modbus RTU sketch is particularly useful to connect multiple Iono Uno modules to a single master over one serial line. Iono Uno exposes the Arduino TX/RX serial pins on a terminal block. A resistor is inserted in series to each line for protection, but there is no line driver for either RS232 levels or the RS485 bus.
-
-Still, using a few external components and a 5V serial interface (not RS232), it is possible to connect several Iono Uno modules to a Modbus master over the same serial line. This connection should be adequate for short distances and in environments with low electromagnetic interference.
-
-![iono-uno-modbus-rtu-multislave](https://www.sferalabs.cc/wp-content/uploads/iono-uno-modbus-rtu-multislave.png?t=2)
-
-The pull-up resistor might not be needed if the RX line of the Modbus Master TTL serial interface has its own pull-up.      
-The values of all resistors depend on the electrical specification of the Master’s TTL interface, cable type and length. **Values provided here are only examples**.       
-The TX line of the Arduino Uno is normally high, this is why the diodes have the cathode pointing towards the TX out of Iono.
 
 Modbus address tables and functions
 ===================================
