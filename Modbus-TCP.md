@@ -25,7 +25,7 @@ Sfera Labs Iono Ethernet (1.0) - Modbus TCP server configuration menu
 Type a menu number [0, 1, 2, 3, 4, 5, 6]: 0
 
 Current network configuration:
-MAC address: 90.A2.DA.0E.D5.8C
+MAC address: 90-A2-DA-0E-D5-8C
 IP address: 192.168.1.240
 Network mask: 255.255.255.0
 DNS address: 192.168.1.1
