@@ -5,16 +5,16 @@ You can find it [here](../blob/master/Iono/examples/IonoModbusTcp/IonoModbusTcp.
 Console
 =======
 
-The network parameters initial configuration requires the USB Serial Adapter and any serial communication application.
+Initial configuration of the network parameters requires any serial communication application (e.g. the Serial Monitor of the Arduino IDE) and, for Arduino Ethernet, the USB Serial Adapter.
 
-Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino’s serial port using the Arduino USB Serial Adapter Board.
+Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino’s serial port.
 
-When you connect to the port, the Arduino board is reset and the configuration console is displayed.
+When you connect, the Arduino board is reset and the configuration console is displayed (if an Arduino Leonardo ETH is used, send a `0` to show the console).
 
-Press 0 to show the current network configuration, 1 to 5 to enter the MAC address, IP address, network mask, DNS address and default gateway address.
+Enter `0` to show the current network configuration, `1` to `5` to set the MAC address, IP address, network mask, DNS address and default gateway address:
 
 ```
-Sfera Labs Iono Ethernet (1.0) - Modbus TCP server configuration menu
+Sfera Labs - Iono Arduino - Modbus TCP server configuration menu
 0. Print current configuration
 1. MAC address
 2. IP address
@@ -34,11 +34,11 @@ Default gateway: 192.168.1.1
 
 This sketch does not support dynamically assigned (DHCP) addresses.
 
-Press 6 to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
+Enter `6` to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
 
 From this point Iono will accept Modbus TCP requests on the standard 502 TCP/IP port.
 
-The configuration is permanently stored in the Arduino’s EEPROM memory, and retained across restarts and power cycles.
+The configuration is permanently stored in the Arduino’s EEPROM memory and retained across restarts and power cycles.
 
 Modbus address tables and functions
 ===================================
