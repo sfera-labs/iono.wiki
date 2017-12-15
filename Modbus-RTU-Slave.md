@@ -1,21 +1,21 @@
-This sketch implements a fully functional standard Modbus RTU slave to monitor and control all I/O lines of the Iono Uno module.
+This sketch implements a fully functional standard Modbus RTU slave to monitor and control all I/O lines of the Iono Arduino module.
 
 You can find it [here](../blob/master/Iono/examples/IonoModbusRtu/IonoModbusRtu.ino).
 
 Console
 =======
 
-The configuration console is accessed through the same serial port used for the Modbus communication.
+The configuration console can be accessed through Iono's RS-485 port or Arduino's serial (USB) port using any serial communication application (e.g. the Serial Monitor of the Arduino IDE).
 
-Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino's serial port using the Arduino USB port and your preferred serial terminal program. You can also connect via the RS-485 terminal block on the Iono Module.
+Set the communication speed to 9600, 8 bits, no parity, no flow-control and connect the cable to Arduino.
 
 When Iono is powered-up or reset, you can enter console mode by typing five or more consecutive space characters within 15 seconds from reset. If any other character is received, Iono will enter the normal Modbus RTU mode.
 
-Press 0 to show the current configuration, 1 to 3 to enter the serial port speed, serial port
+Enter `0` to show the current configuration, `1` to `3` to set the serial port speed, serial port
 parity, and the Modbus address
 
 ```
-Sfera Labs Iono Uno (2.0) - Modbus RTU slave configuration menu
+Sfera Labs - Iono Arduino (2.0) - Modbus RTU slave configuration menu
 0. Print current configuration
 1. Speed (baud)
 2. Parity
@@ -31,22 +31,22 @@ Modbus device address: 2
 Input/Output rules: - - - - - -
 ```
 
-Press 4 to define the Input/Output rules. With these rules you can configure each one of the 6 digital inputs to control the corresponding output relay. The rules string consists of six characters, where the leftmost character represents the rule for DI1/DO1 and the rightmost character for DI6/DO6.
+Enter `4` to define the Input/Output rules. With these rules you can configure each one of the 6 digital inputs to control the corresponding output relay. The rules string consists of six characters, where the leftmost character represents the rule for DI1/DO1 and the rightmost character for DI6/DO6.
 The possible rules are:
 
-F: follow - the relay is closed when input is high
+`F`: follow - the relay is closed when input is high
 
-I: invert - the relay is closed when input is low
+`I`: invert - the relay is closed when input is low
 
-H: flip on L>H transition - the relay is flipped at any input transition from low to high
+`H`: flip on L>H transition - the relay is flipped at any input transition from low to high
 
-L: flip on H>L transition - the relay is flipped at any input transition from high to low
+`L`: flip on H>L transition - the relay is flipped at any input transition from high to low
 
-T: flip on any transition - the relay is flipped at any input transition, both high to low and low to high
+`T`: flip on any transition - the relay is flipped at any input transition, both high to low and low to high
 
--: no rule - no control rule set for this relay.
+`-`: no rule - no control rule set for this relay.
 
-Press 5 to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
+Enter `5` to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
 
 The configuration is permanently stored in the Arduino's EEPROM memory, and retained across restarts and power cycles.
 
