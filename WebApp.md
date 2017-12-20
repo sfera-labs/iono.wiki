@@ -12,4 +12,7 @@ To access the configuration panel, click on the icon on the top-right corner. He
 
 ![iono webapp config](https://sferalabs.cc/files/iono/images/iono-webapp-config.png)
 
-Moreover, this sketch provides for a procedure to reset Iono's configuration. To this end, power it off, short-circuit pins RX and TX and power it back on. Now go to http://192.168.0.100/, set the new configuration and save, wait for the process to complete and remove the short-circuit.
+### Reset
+
+This sketch provides for a procedure to reset Iono's configuration. To this end, power it off, short-circuit pins DI5 and DI6, set the internal jumper (J1 and J2) in bypass position and power it back on; Iono will start with the default configuration.     
+Now go to http://192.168.0.100/, set the new configuration and save, wait for the process to complete, remove the short-circuit and put the jumpers back in their original position.
