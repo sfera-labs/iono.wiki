@@ -16,3 +16,5 @@ To access the configuration panel, click on the icon on the top-right corner. He
 
 This sketch provides for a procedure to reset Iono's configuration. To this end, power it off, short-circuit pins DI5 and DI6, set the internal jumper (J1 and J2) in bypass position and power it back on; Iono will start with the default configuration.     
 Now go to http://192.168.0.100/, set the new configuration and save, wait for the process to complete, remove the short-circuit and put the jumpers back in their original position.
+
+**N.B.** If you are using the WebApp sketch included in version 1.x.x of the library on an older version of Iono without RS-485 interface, then use pins RX and TX instead of DI5 and DI6.
