@@ -52,13 +52,13 @@ Use functions Write Single Coil or Write Multiple Coils to control the relays ou
 
 |Address (decimal)|Size [bit]|Description|R/W|Functions|
 |----------------:|:--------:|-----------|:-:|:--------|
-|**1**|**6**|**command of output relays**|**r/w**|**1,5,15**|
+|**1**|**6**|**command output relays**|**r/w**|**1,15**|
 |1|1|command relay 1|r/w|1,5,15|
-|2|1|command relay 1|r/w|1,5,15|
-|3|1|command relay 1|r/w|1,5,15|
-|4|1|command relay 1|r/w|1,5,15|
-|5|1|command relay 1|r/w|1,5,15|
-|6|1|command relay 1|r/w|1,5,15|
+|2|1|command relay 2|r/w|1,5,15|
+|3|1|command relay 3|r/w|1,5,15|
+|4|1|command relay 4|r/w|1,5,15|
+|5|1|command relay 5|r/w|1,5,15|
+|6|1|command relay 6|r/w|1,5,15|
 
 Analog (PWM) output
 -------------------
