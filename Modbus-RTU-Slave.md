@@ -84,7 +84,7 @@ Use function Write Single Register to control the voltage output of AO1.
 Digital inputs
 --------------
 
-Digital inputs DI1 to DI6 can be read at two different address ranges, using function Read Discrete Inputs. Reading addresses 101 to 106 returns the value of the input pins filtered with a de-bounce function. This filter has a 50 ms time constant, so that a value change is reported only after being stable for at least 50 milliseconds.
+Digital inputs DI1 to DI6 can be read at two different address ranges, using function Read Discrete Inputs. Reading addresses 101 to 106 returns the value of the input pins filtered with a de-bounce function. This filter has a 25 ms time constant, so that a value change is reported only after being stable for at least 25 milliseconds.
 
 Reading addresses 111 to 116 returns the instantaneous value of the input pins, with no de-bounce filter applied.
 
