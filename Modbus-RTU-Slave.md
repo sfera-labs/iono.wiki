@@ -115,15 +115,15 @@ This sketch also implements counters on digital inputs. Reading input registers 
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
 |----------------:|:--------:|------------|:-:|---------|----|-----|----|
 |**201**|**4**|**read analog voltage inputs**|**r**|**4**| | | |
-|201|1|read analog voltage input AV1|r|4|unsigned short|0-10000|mV|
-|202|1|read analog voltage input AV2|r|4|unsigned short|0-10000|mV|
-|203|1|read analog voltage input AV3|r|4|unsigned short|0-10000|mV|
-|204|1|read analog voltage input AV4|r|4|unsigned short|0-10000|mV|
+|201|1|read analog voltage input AV1|r|4|unsigned short|0-30000|mV|
+|202|1|read analog voltage input AV2|r|4|unsigned short|0-30000|mV|
+|203|1|read analog voltage input AV3|r|4|unsigned short|0-30000|mV|
+|204|1|read analog voltage input AV4|r|4|unsigned short|0-30000|mV|
 |**301**|**4**|**read analog current inputs**|**r**|**4**| | | |
-|301|1|read analog current input AI1|r|4|unsigned short|0-20000|&micro;A|
-|302|1|read analog current input AI2|r|4|unsigned short|0-20000|&micro;A|
-|303|1|read analog current input AI3|r|4|unsigned short|0-20000|&micro;A|
-|304|1|read analog current input AI4|r|4|unsigned short|0-20000|&micro;A|
+|301|1|read analog current input AI1|r|4|unsigned short|0-25000|&micro;A|
+|302|1|read analog current input AI2|r|4|unsigned short|0-25000|&micro;A|
+|303|1|read analog current input AI3|r|4|unsigned short|0-25000|&micro;A|
+|304|1|read analog current input AI4|r|4|unsigned short|0-25000|&micro;A|
 |**1001**|**6**|**read digital inputs counters**|**r**|**4**| | | |
 |1001|1|read digital input DI1 counter|r|4|unsigned short|0-65535|n/a|
 |1002|1|read digital input DI2 counter|r|4|unsigned short|0-65535|n/a|
