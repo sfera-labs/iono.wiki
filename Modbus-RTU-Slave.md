@@ -1,6 +1,6 @@
 This sketch implements a fully functional standard Modbus RTU slave to monitor and control all I/O lines of the Iono Arduino module.
 
-You can find it [here](../blob/master/Iono/examples/IonoModbusRtu/IonoModbusRtu.ino).
+You can find it [here](../blob/master/IonoModbusRtu/examples/ModbusRtuApp/ModbusRtuApp.ino).
 
 Console
 =======
@@ -15,7 +15,7 @@ Enter `0` to show the current configuration, `1` to `3` to set the serial port s
 parity, and the Modbus address
 
 ```
-Sfera Labs - Iono Arduino (2.0) - Modbus RTU slave configuration menu
+Sfera Labs - Iono Arduino/MKR - Modbus RTU Slave configuration menu
 0. Print current configuration
 1. Speed (baud)
 2. Parity
@@ -31,7 +31,7 @@ Modbus device address: 2
 Input/Output rules: - - - - - -
 ```
 
-Enter `4` to define the Input/Output rules. With these rules you can configure each one of the 6 digital inputs to control the corresponding output relay. The rules string consists of six characters, where the leftmost character represents the rule for DI1/DO1 and the rightmost character for DI6/DO6.
+Enter `4` to define the Input/Output rules. With these rules you can configure each one of the digital inputs to control the corresponding output relay. The rules string consists of six characters, where the leftmost character represents the rule for DI1/DO1 and the rightmost character for DI6/DO6 (for Iono MKR only the the first four rules apply).
 The possible rules are:
 
 `F`: follow - the relay is closed when input is high
@@ -56,7 +56,7 @@ Modbus address tables and functions
 Relays
 ------
 
-Use Modbus function Read Coils, at coil address 1 to 6, to read the status of the last command given to the output relays. Because the relays are latching, the status will return zero at boot, regardless of the actual position of the relays' contacts.
+Use Modbus function Read Coils, at coil address 1 to 6 (4 for MKR), to read the status of the output relays. 
 
 Use functions Write Single Coil or Write Multiple Coils to control the relays output.
 
@@ -79,7 +79,7 @@ Use function Write Single Register to control the voltage output of AO1.
 
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
 |----------------:|:---------:|-----------|:-:|---------|----|-----|----|
-|601|1|write analog voltage output AO1|r/w|3,6|unsigned short|0 - 10000|V/1000|
+|601|1|write analog voltage output AO1|r/w|3,6|unsigned short|0 - 10000|mV|
 
 Digital inputs
 --------------
@@ -108,22 +108,22 @@ Reading addresses 111 to 116 returns the instantaneous value of the input pins, 
 Analog inputs and digital counters
 ----------------------------------
 
-Use Modbus function Read Input Registers to read the values of analog inputs. Reading addresses  201 to 204 returns the voltage on AV1 to AV4 in mV, from 0 to 10000. Reading addresses  301 to 304 returns the current on AI1 to AI4 in mA/1000 (microAmperes), from 0 to 20000.
+Use Modbus function Read Input Registers to read the values of analog inputs. Reading addresses  201 to 204 returns the voltage on AV1 to AV4 in mV, from 0 to 10000 (30000 for MKR). Reading addresses  301 to 304 returns the current on AI1 to AI4 in mA/1000 (&micro;A), from 0 to 20000 (25000 for MKR).
 
 This sketch also implements counters on digital inputs. Reading input registers at address 1001 to 1006 returns unsigned short values from 0 to 65535. These counters are incremented by one (and rolled back to 0 after reaching 65535) on the positive rise of their respective inputs, after the de-bounce filter.
 
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
 |----------------:|:--------:|------------|:-:|---------|----|-----|----|
 |**201**|**4**|**read analog voltage inputs**|**r**|**4**| | | |
-|201|1|read analog voltage input AV1|r|4|unsigned short|0-10000|V/1000|
-|202|1|read analog voltage input AV2|r|4|unsigned short|0-10000|V/1000|
-|203|1|read analog voltage input AV3|r|4|unsigned short|0-10000|V/1000|
-|204|1|read analog voltage input AV4|r|4|unsigned short|0-10000|V/1000|
+|201|1|read analog voltage input AV1|r|4|unsigned short|0-10000|mV|
+|202|1|read analog voltage input AV2|r|4|unsigned short|0-10000|mV|
+|203|1|read analog voltage input AV3|r|4|unsigned short|0-10000|mV|
+|204|1|read analog voltage input AV4|r|4|unsigned short|0-10000|mV|
 |**301**|**4**|**read analog current inputs**|**r**|**4**| | | |
-|301|1|read analog current input AI1|r|4|unsigned short|0-20000|mA/1000|
-|302|1|read analog current input AI2|r|4|unsigned short|0-20000|mA/1000|
-|303|1|read analog current input AI3|r|4|unsigned short|0-20000|mA/1000|
-|304|1|read analog current input AI4|r|4|unsigned short|0-20000|mA/1000|
+|301|1|read analog current input AI1|r|4|unsigned short|0-20000|&micro;A|
+|302|1|read analog current input AI2|r|4|unsigned short|0-20000|&micro;A|
+|303|1|read analog current input AI3|r|4|unsigned short|0-20000|&micro;A|
+|304|1|read analog current input AI4|r|4|unsigned short|0-20000|&micro;A|
 |**1001**|**6**|**read digital inputs counters**|**r**|**4**| | | |
 |1001|1|read digital input DI1 counter|r|4|unsigned short|0-65535|n/a|
 |1002|1|read digital input DI2 counter|r|4|unsigned short|0-65535|n/a|
