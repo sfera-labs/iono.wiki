@@ -1,11 +1,11 @@
-This sketch implements a fully functional standard Modbus RTU slave to monitor and control all I/O lines of the Iono Arduino module.
+This sketch implements a fully functional standard Modbus RTU slave, configurable via serial console, to monitor and control all I/O lines of the Iono Arduino and Iono MKR modules.
 
 You can find it [here](../blob/master/IonoModbusRtu/examples/ModbusRtuApp/ModbusRtuApp.ino).
 
 Console
 =======
 
-The configuration console can be accessed through Iono's RS-485 port or Arduino's serial (USB) port using any serial communication application (e.g. the Serial Monitor of the Arduino IDE).
+The configuration console can be accessed through Iono's RS-485 port or Arduino's USB port using any serial communication application (e.g. the Serial Monitor of the Arduino IDE).
 
 Set the communication speed to 9600, 8 bits, no parity, no flow-control and connect the cable to Arduino.
 
