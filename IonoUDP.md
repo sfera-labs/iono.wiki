@@ -1,4 +1,4 @@
-This library provides functionalities to monitor and control a iono ethernet via a simple protocol employing UDP communication.
+This library provides functionalities to monitor and control a Iono Ethernet via a simple protocol employing UDP communication.
 
 The library provides the following methods:
 
