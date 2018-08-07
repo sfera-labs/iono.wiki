@@ -22,7 +22,7 @@ DI5     DI6     AO1
 
 On Iono MKR `PIN_TXEN` is defined as Arduino's pin 4, which is used as TX enable for RS-485 communication.
 
-and the following methods:
+Following are the available methods:
 
 ### read
 ```C++
