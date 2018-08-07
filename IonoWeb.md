@@ -1,4 +1,4 @@
-This library provides functions to control and monitor iono ethernet via a HTTP-based API.
+This library provides functions to control and monitor Iono Ethernet via a HTTP-based API.
 
 The library provides the following methods:
 
