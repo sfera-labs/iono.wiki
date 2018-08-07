@@ -110,5 +110,5 @@ The library folder includes some examples that can be opened directly from the A
 
 - [Glow](../blob/master/Iono/examples/Glow/Glow.ino) shows how to control the analog output, making the LED glow;
 - [ShaveAndAHaircut](../blob/master/Iono/examples/ShaveAndAHaircut/ShaveAndAHaircut.ino) shows how to play some music with Iono's relays;
-- [Subscribe](../blob/master/Iono/examples/Subscribe/Subscribe.ino) shows how to use the subscribe methods to monitor inputs.
+- [Subscribe](../blob/master/Iono/examples/Subscribe/Subscribe.ino) shows how to use the subscribe methods to monitor inputs;
 - [Link](../blob/master/Iono/examples/Link/Link.ino) shows how to use the linkDiDo function.
