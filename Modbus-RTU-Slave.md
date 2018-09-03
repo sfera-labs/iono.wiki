@@ -1,5 +1,7 @@
 This sketch implements a fully functional standard Modbus RTU slave, configurable via serial console, to monitor and control all I/O lines of the Iono Arduino and Iono MKR modules.
 
+This app requires the [IonoModbusRtu library](IonoModbusRtu). Make sure to have it installed together with its dependencies.
+
 You can find it [here](../blob/master/IonoModbusRtu/examples/ModbusRtuApp/ModbusRtuApp.ino).
 
 Console
