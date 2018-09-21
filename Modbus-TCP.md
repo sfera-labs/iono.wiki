@@ -1,44 +1,50 @@
-This sketch implements a fully functional standard Modbus TCP server to monitor and control all I/O lines of the Iono module.
+This sketch implements a fully functional standard Modbus TCP server, configurable via serial console, to monitor and control all I/O lines of Iono.    
+It is compatible with Iono Arduino Ethernet and with Iono MKR + Arduino MKR WiFi 1010.
 
 You can find it [here](../blob/master/Iono/examples/IonoModbusTcp/IonoModbusTcp.ino).
 
 Console
 =======
 
-Initial configuration of the network parameters requires any serial communication application (e.g. the Serial Monitor of the Arduino IDE) and, for Arduino Ethernet, the USB Serial Adapter.
+Initial configuration of the network parameters requires any serial communication application (e.g. the Serial Monitor of the Arduino IDE) a USB cable and, for Arduino Ethernet, the USB Serial Adapter.
 
-Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino’s serial port.
+Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino’s serial port or USB.
 
-When you connect, the Arduino board is reset and the configuration console is displayed (if an Arduino Leonardo ETH is used, send a `0` to show the console).
-
-Enter `0` to show the current network configuration, `1` to `5` to set the MAC address, IP address, network mask, DNS address and default gateway address:
+When you connect, the configuration console is displayed:
 
 ```
-Sfera Labs - Iono Arduino - Modbus TCP server configuration menu
+=== Sfera Labs - Modbus TCP server configuration menu - v2.0 ===
 0. Print current configuration
-1. MAC address
+1. MAC address (Eth only)
 2. IP address
 3. Network mask
 4. DNS address
 5. Default gateway
-6. Save configuration and restart
-Type a menu number [0, 1, 2, 3, 4, 5, 6]: 0
+6. WiFi SSID
+7. WiFi Password
+8. Save configuration and restart
+Type a menu number [0-8]: 
 
 Current network configuration:
-MAC address: 90.A2.DA.0E.D5.8C
+MAC address (Eth only): 90.A2.DA.0E.D5.8C
 IP address: 192.168.1.240
+IP address assigned: 192.168.1.240
 Network mask: 255.255.255.0
 DNS address: 192.168.1.1
 Default gateway: 192.168.1.1
+WiFi SSID: MyWiFi
+WiFi Password: S3cr3tK3y
 ```
 
 This sketch does not support dynamically assigned (DHCP) addresses.
 
-Enter `6` to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
+With Iono Arduino Ethernet you need to manually enter the MAC address of the board, while with Iono MKR you need to specify the SSID and the password of the WiFi network to use.
 
-From this point Iono will accept Modbus TCP requests on the standard 502 TCP/IP port.
+Enter `8` to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
 
-The configuration is permanently stored in the Arduino’s EEPROM memory and retained across restarts and power cycles.
+From this point Iono will accept Modbus TCP requests on the standard 502 TCP/IP port on any Modbus address.
+
+The configuration is permanently stored in the Arduino’s EEPROM/Flash memory and retained across restarts and power cycles.
 
 Modbus address tables and functions
 ===================================
