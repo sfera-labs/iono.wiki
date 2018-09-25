@@ -55,6 +55,14 @@ The configuration is permanently stored in the Arduino's EEPROM memory, and reta
 Modbus address tables and functions
 ===================================
 
+Device ID
+---------
+
+Use Modbus function Read Input Registers on register address 99 to read the ID of the module:
+
+* Iono Arduino (Uno/Ethernet): `0x10`
+* Iono MKR: `0x20`
+
 Relays
 ------
 
