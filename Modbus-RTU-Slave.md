@@ -17,7 +17,7 @@ Enter `0` to show the current configuration, `1` to `3` to set the serial port s
 parity, and the Modbus address
 
 ```
-Sfera Labs - Iono Arduino/MKR - Modbus RTU Slave configuration menu
+=== Sfera Labs - Modbus RTU Slave configuration menu - v3.1 ===
 0. Print current configuration
 1. Speed (baud)
 2. Parity
