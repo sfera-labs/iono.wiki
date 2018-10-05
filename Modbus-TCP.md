@@ -23,7 +23,7 @@ When you connect, the configuration console is displayed:
 6. WiFi SSID
 7. WiFi Password
 8. Save configuration and restart
-Type a menu number [0-8]: 
+Type a menu number [0-8]: 0
 
 Current network configuration:
 MAC address (Eth only): 90.A2.DA.0E.D5.8C
