@@ -1,7 +1,7 @@
 This sketch implements a fully functional standard Modbus TCP server, configurable via serial console, to monitor and control all I/O lines of Iono.    
 It is compatible with Iono Arduino Ethernet and with Iono MKR + Arduino MKR WiFi 1010.
 
-You can find it [here](../blob/master/Iono/examples/IonoModbusTcp/IonoModbusTcp.ino).
+You can find it [here](../blob/master/IonoModbusTcp/examples/IonoModbusTcp/IonoModbusTcp.ino).
 
 Console
 =======
