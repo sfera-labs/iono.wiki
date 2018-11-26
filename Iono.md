@@ -34,7 +34,7 @@ If the specified pin is an analog voltage (i.e. `AV1`...`AV4`) the returned valu
 If the specified pin is an analog current (i.e. `AI1`...`AI4`) the returned value is a float ranging from 0.0 to 20.0 (25.0 for Iono MKR).
 If the specified pin is `AO1`, the returned value is a float ranging from 0.0 to 10.0.
 
-### read
+### readAnalogAvg
 ```C++
 Iono.readAnalogAvg(uint8_t pin, int n)
 ```
