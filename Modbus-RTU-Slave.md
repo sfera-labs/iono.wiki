@@ -118,7 +118,9 @@ Reading addresses 111 to 116 returns the instantaneous value of the input pins, 
 Analog inputs and digital counters
 ----------------------------------
 
-Use Modbus function Read Input Registers to read the values of analog inputs. Reading addresses  201 to 204 returns the voltage on AV1 to AV4 in mV, from 0 to 10000 (30000 for MKR). Reading addresses  301 to 304 returns the current on AI1 to AI4 in mA/1000 (&micro;A), from 0 to 20000 (25000 for MKR).
+Use Modbus function Read Input Registers to read the values of analog inputs. Reading addresses 201 to 204 returns the voltage on AV1 to AV4 in mV, from 0 to 10000 (30000 for MKR). Reading addresses  301 to 304 returns the current on AI1 to AI4 in mA/1000 (&micro;A), from 0 to 20000 (25000 for MKR).
+
+Registers 211 to 214 and 311 to 314 contain the above values averaged on 32 subsequent readings.
 
 This sketch also implements counters on digital inputs. Reading input registers at address 1001 to 1006 returns unsigned short values from 0 to 65535. These counters are incremented by one (and rolled back to 0 after reaching 65535) on the positive rise of their respective inputs, after the de-bounce filter.
 
@@ -129,11 +131,21 @@ This sketch also implements counters on digital inputs. Reading input registers 
 |202|1|read analog voltage input AV2|r|4|unsigned short|0-30000|mV|
 |203|1|read analog voltage input AV3|r|4|unsigned short|0-30000|mV|
 |204|1|read analog voltage input AV4|r|4|unsigned short|0-30000|mV|
+|**211**|**4**|**read analog voltage inputs (averaged)**|**r**|**4**| | | |
+|211|1|read analog voltage input AV1 (averaged)|r|4|unsigned short|0-30000|mV|
+|212|1|read analog voltage input AV2 (averaged)|r|4|unsigned short|0-30000|mV|
+|213|1|read analog voltage input AV3 (averaged)|r|4|unsigned short|0-30000|mV|
+|214|1|read analog voltage input AV4 (averaged)|r|4|unsigned short|0-30000|mV|
 |**301**|**4**|**read analog current inputs**|**r**|**4**| | | |
 |301|1|read analog current input AI1|r|4|unsigned short|0-25000|&micro;A|
 |302|1|read analog current input AI2|r|4|unsigned short|0-25000|&micro;A|
 |303|1|read analog current input AI3|r|4|unsigned short|0-25000|&micro;A|
 |304|1|read analog current input AI4|r|4|unsigned short|0-25000|&micro;A|
+|**311**|**4**|**read analog current inputs**|**r**|**4**| | | |
+|311|1|read analog current input AI1 (averaged)|r|4|unsigned short|0-25000|&micro;A|
+|312|1|read analog current input AI2 (averaged)|r|4|unsigned short|0-25000|&micro;A|
+|313|1|read analog current input AI3 (averaged)|r|4|unsigned short|0-25000|&micro;A|
+|314|1|read analog current input AI4 (averaged)|r|4|unsigned short|0-25000|&micro;A|
 |**1001**|**6**|**read digital inputs counters**|**r**|**4**| | | |
 |1001|1|read digital input DI1 counter|r|4|unsigned short|0-65535|n/a|
 |1002|1|read digital input DI2 counter|r|4|unsigned short|0-65535|n/a|
