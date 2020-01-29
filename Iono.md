@@ -24,6 +24,13 @@ On Iono MKR `PIN_TXEN` is defined as Arduino's pin 4, which is used as TX enable
 
 Following are the available methods:
 
+### setup
+```C++
+Iono.setup()
+```
+
+To be called once in your setup() function to initialize Iono.
+
 ### read
 ```C++
 Iono.read(uint8_t pin)
