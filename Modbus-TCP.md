@@ -10,7 +10,7 @@ Initial configuration of the network parameters requires any serial communicatio
 
 Set the serial port speed to 9600, 8 bits, no parity, no flow-control and connect to the Arduino’s serial port or USB.
 
-When you connect, the configuration console is displayed:
+Connect and send any character, the configuration console will be displayed:
 
 ```
 === Sfera Labs - Modbus TCP server configuration menu - v2.0 ===
@@ -45,6 +45,8 @@ Enter `8` to review the configuration and confirm to save it. When the new confi
 From this point Iono will accept Modbus TCP requests on the standard 502 TCP/IP port on any Modbus address.
 
 The configuration is permanently stored in the Arduino’s EEPROM/Flash memory and retained across restarts and power cycles.
+
+After the first configuration the console will also be available via Telnet connecting to port 23 on the assigned IP.
 
 Modbus address tables and functions
 ===================================
