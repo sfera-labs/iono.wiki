@@ -60,7 +60,7 @@ Device ID
 
 Use Modbus function Read Input Registers on register address 99 to read the ID of the module:
 
-* Iono Arduino (Uno/Ethernet): `0x10`
+* Iono Arduino: `0x10`
 * Iono MKR: `0x20`
 
 Relays
@@ -153,3 +153,23 @@ This sketch also implements counters on digital inputs. Reading input registers 
 |1004|1|read digital input DI4 counter|r|4|unsigned short|0-65535|n/a|
 |1005|1|read digital input DI5 counter|r|4|unsigned short|0-65535|n/a|
 |1006|1|read digital input DI6 counter|r|4|unsigned short|0-65535|n/a|
+
+1-Wire Dallas temperature sensors
+---------------------------------
+
+Inputs DI5 and DI6 (with internal jumpers set to BYP position) can alternatively be used as 1-Wire bus lines. This sketch supports up to 8 Dallas temperature sensors connected to each bus line.
+
+Each bus is activated by performing a read of registers 5000 (DI5 bus) and 6000 (DI6 bus) which return the number of detected devices.
+
+Once enabled, discovered devices' addresses are available at registers 5001-5064 for DI5 and 6001-6064 for DI6. Each address consists of 8 bytes split in 8 consecutive registers, i.e. the first device address of bus DI5 is contained in registers 5001-5008, the second in 5009-5016, and so on.
+
+Temperature values are requested every 10 seconds and available at registers 5101-5108 for bus DI5 and 6101-6108 for bus DI6.
+
+|Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
+|----------------:|:--------:|------------|:-:|---------|----|-----|----|
+|5000|1|enable bus DI5 and get number of discovered devices|r|3|unsigned short|0-8|n/a|
+|6000|1|enable bus DI6 and get number of discovered devices|r|3|unsigned short|0-8|n/a|
+|5001-5064|1|devices' addresses bytes (DI5 bus)|r|3|unsigned short|0-255|n/a|
+|6001-6064|1|devices' addresses bytes (DI6 bus)|r|3|unsigned short|0-255|n/a|
+|5101-5108|1|read temperature (DI5 bus)|r|4|signed short|device dependent. Error = -12700|&deg;C/100|
+|6101-6108|1|read temperature (DI6 bus)|r|4|signed short|device dependent. Error = -12700|&deg;C/100|
