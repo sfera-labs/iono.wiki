@@ -72,7 +72,6 @@ Use functions Write Single Coil or Write Multiple Coils to control the relays ou
 
 |Address (decimal)|Size [bit]|Description|R/W|Functions|
 |----------------:|:--------:|-----------|:-:|:--------|
-|**1**|**6**|**command output relays**|**r/w**|**1,15**|
 |1|1|relay 1 status|r/w|1,5,15|
 |2|1|relay 2 status|r/w|1,5,15|
 |3|1|relay 3 status|r/w|1,5,15|
@@ -85,11 +84,11 @@ Use function Write Single Register or Write Multiple Registers to temporarily cl
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
 |----------------:|:---------:|-----------|:-:|---------|----|-----|----|
 |11|1|relay 1 close time|w|6,16|unsigned short|1 - 65535|s/10|
-|12|2|relay 2 close time|w|6,16|unsigned short|1 - 65535|s/10|
-|13|3|relay 3 close time|w|6,16|unsigned short|1 - 65535|s/10|
-|14|4|relay 4 close time|w|6,16|unsigned short|1 - 65535|s/10|
-|15|5|relay 5 close time|w|6,16|unsigned short|1 - 65535|s/10|
-|16|6|relay 6 close time|w|6,16|unsigned short|1 - 65535|s/10|
+|12|1|relay 2 close time|w|6,16|unsigned short|1 - 65535|s/10|
+|13|1|relay 3 close time|w|6,16|unsigned short|1 - 65535|s/10|
+|14|1|relay 4 close time|w|6,16|unsigned short|1 - 65535|s/10|
+|15|1|relay 5 close time|w|6,16|unsigned short|1 - 65535|s/10|
+|16|1|relay 6 close time|w|6,16|unsigned short|1 - 65535|s/10|
 
 Analog (PWM) output
 -------------------
@@ -111,14 +110,12 @@ Reading addresses 111 to 116 returns the instantaneous value of the input pins, 
 
 |Address (decimal)|Size [bit]|Description|R/W|Functions|
 |----------------:|:--------:|-----------|:-:|---------|
-|**101**|6|**read digital inputs (with de-bounce)**|**r**|**2**|
 |101|1|read digital input DI1 (with de-bounce)|r|2|
 |102|1|read digital input DI2 (with de-bounce)|r|2|
 |103|1|read digital input DI3 (with de-bounce)|r|2|
 |104|1|read digital input DI4 (with de-bounce)|r|2|
 |105|1|read digital input DI5 (with de-bounce)|r|2|
 |106|1|read digital input DI6 (with de-bounce)|r|2|
-|**111**|**6**|**read digital inputs (no de-bounce)**|**r**|**2**|
 |111|1|read digital input DI1 (no de-bounce)|r|2|
 |112|1|read digital input DI2 (no de-bounce)|r|2|
 |113|1|read digital input DI3 (no de-bounce)|r|2|
@@ -137,27 +134,22 @@ This sketch also implements counters on digital inputs. Reading input registers 
 
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
 |----------------:|:--------:|------------|:-:|---------|----|-----|----|
-|**201**|**4**|**read analog voltage inputs**|**r**|**4**| | | |
 |201|1|read analog voltage input AV1|r|4|unsigned short|0-30000|mV|
 |202|1|read analog voltage input AV2|r|4|unsigned short|0-30000|mV|
 |203|1|read analog voltage input AV3|r|4|unsigned short|0-30000|mV|
 |204|1|read analog voltage input AV4|r|4|unsigned short|0-30000|mV|
-|**211**|**4**|**read analog voltage inputs (averaged)**|**r**|**4**| | | |
 |211|1|read analog voltage input AV1 (averaged)|r|4|unsigned short|0-30000|mV|
 |212|1|read analog voltage input AV2 (averaged)|r|4|unsigned short|0-30000|mV|
 |213|1|read analog voltage input AV3 (averaged)|r|4|unsigned short|0-30000|mV|
 |214|1|read analog voltage input AV4 (averaged)|r|4|unsigned short|0-30000|mV|
-|**301**|**4**|**read analog current inputs**|**r**|**4**| | | |
 |301|1|read analog current input AI1|r|4|unsigned short|0-25000|&micro;A|
 |302|1|read analog current input AI2|r|4|unsigned short|0-25000|&micro;A|
 |303|1|read analog current input AI3|r|4|unsigned short|0-25000|&micro;A|
 |304|1|read analog current input AI4|r|4|unsigned short|0-25000|&micro;A|
-|**311**|**4**|**read analog current inputs**|**r**|**4**| | | |
 |311|1|read analog current input AI1 (averaged)|r|4|unsigned short|0-25000|&micro;A|
 |312|1|read analog current input AI2 (averaged)|r|4|unsigned short|0-25000|&micro;A|
 |313|1|read analog current input AI3 (averaged)|r|4|unsigned short|0-25000|&micro;A|
 |314|1|read analog current input AI4 (averaged)|r|4|unsigned short|0-25000|&micro;A|
-|**1001**|**6**|**read digital inputs counters**|**r**|**4**| | | |
 |1001|1|read digital input DI1 counter|r|4|unsigned short|0-65535|n/a|
 |1002|1|read digital input DI2 counter|r|4|unsigned short|0-65535|n/a|
 |1003|1|read digital input DI3 counter|r|4|unsigned short|0-65535|n/a|
