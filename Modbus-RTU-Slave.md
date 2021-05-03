@@ -73,12 +73,23 @@ Use functions Write Single Coil or Write Multiple Coils to control the relays ou
 |Address (decimal)|Size [bit]|Description|R/W|Functions|
 |----------------:|:--------:|-----------|:-:|:--------|
 |**1**|**6**|**command output relays**|**r/w**|**1,15**|
-|1|1|command relay 1|r/w|1,5,15|
-|2|1|command relay 2|r/w|1,5,15|
-|3|1|command relay 3|r/w|1,5,15|
-|4|1|command relay 4|r/w|1,5,15|
-|5|1|command relay 5|r/w|1,5,15|
-|6|1|command relay 6|r/w|1,5,15|
+|1|1|relay 1 status|r/w|1,5,15|
+|2|1|relay 2 status|r/w|1,5,15|
+|3|1|relay 3 status|r/w|1,5,15|
+|4|1|relay 4 status|r/w|1,5,15|
+|5|1|relay 5 status|r/w|1,5,15|
+|6|1|relay 6 status|r/w|1,5,15|
+
+Use function Write Single Register or Write Multiple Registers to temporarily close the relays.
+
+|Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
+|----------------:|:---------:|-----------|:-:|---------|----|-----|----|
+|11|1|relay 1 close time|w|6,16|unsigned short|1 - 65535|s/10|
+|12|2|relay 2 close time|w|6,16|unsigned short|1 - 65535|s/10|
+|13|3|relay 3 close time|w|6,16|unsigned short|1 - 65535|s/10|
+|14|4|relay 4 close time|w|6,16|unsigned short|1 - 65535|s/10|
+|15|5|relay 5 close time|w|6,16|unsigned short|1 - 65535|s/10|
+|16|6|relay 6 close time|w|6,16|unsigned short|1 - 65535|s/10|
 
 Analog (PWM) output
 -------------------
