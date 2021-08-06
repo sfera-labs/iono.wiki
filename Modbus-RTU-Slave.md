@@ -1,4 +1,4 @@
-This sketch implements a fully functional standard Modbus RTU slave, configurable via serial console, to monitor and control all I/O lines of the Iono Arduino and Iono MKR modules.
+This sketch implements a fully functional standard Modbus RTU slave, configurable via serial console, to monitor and control all I/O lines of the Iono Uno, Iono MKR and Iono RP modules.
 
 You can find the source code [here](../blob/master/IonoModbusRtu/examples/ModbusRtuApp/ModbusRtuApp.ino).
 
@@ -17,7 +17,7 @@ Enter `0` to show the current configuration, `1` to `3` to set the serial port s
 parity, and the Modbus address
 
 ```
-=== Sfera Labs - Modbus RTU Slave configuration menu - v3.1 ===
+=== Sfera Labs - Modbus RTU Slave configuration menu - vX.X ===
 0. Print current configuration
 1. Speed (baud)
 2. Parity
@@ -50,7 +50,7 @@ The possible rules are:
 
 Enter `5` to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
 
-The configuration is permanently stored in the Arduino's EEPROM memory, and retained across restarts and power cycles.
+The configuration is persisted in memory and retained across restarts and power cycles.
 
 Modbus address tables and functions
 ===================================
@@ -62,11 +62,12 @@ Use Modbus function Read Input Registers on register address 99 to read the ID o
 
 * Iono Arduino: `0x10`
 * Iono MKR: `0x20`
+* Iono RP: `0x30`
 
 Relays
 ------
 
-Use Modbus function Read Coils, at coil address 1 to 6 (4 for MKR), to read the status of the output relays. 
+Use Modbus function Read Coils, at coil address 1 to 6 (4 for MKR and RP), to read the status of the output relays.
 
 Use functions Write Single Coil or Write Multiple Coils to control the relays output.
 
@@ -159,6 +160,8 @@ This sketch also implements counters on digital inputs. Reading input registers 
 
 1-Wire Dallas temperature sensors
 ---------------------------------
+
+**Note**: Not supported on Iono RP
 
 Inputs DI5 and DI6 (with internal jumpers set to BYP position) can alternatively be used as 1-Wire bus lines. This sketch supports up to 8 Dallas temperature sensors connected to each bus line.
 

@@ -1,11 +1,11 @@
-This library provides simple functions to monitor and control Iono's I/Os.
+This library provides simple functions to monitor and control Iono's I/Os and RS-485 interface.
 
 Import the library in your sketch:
 ```C++
 #include <Iono.h>
 ```
 
-The library includes the following constants, that corresponds to Iono's pins (inputs/outputs):
+The library includes the following constants, corresponding to Iono's pins (inputs/outputs), to be used as the `pin` parameter of the methods described below:
 ```
 DO1     DO2     DO3     DO4     DO5     DO6
 
@@ -20,7 +20,23 @@ DI4     AV4     AI4
 DI5     DI6     AO1
 ```
 
-On Iono MKR `PIN_TXEN` is defined as Arduino's pin 4, which is used as TX enable for RS-485 communication.
+For each pin of Iono there is the corresponding `IONO_PIN_<XX>` constant mapping to the corresponding Arduino's/RP2040's pin. For instance `IONO_PIN_DO1` maps to `A4` on Iono Uno and to `3` on Iono MKR. Additionally, `IONO_PIN_DI5_BYP` and `IONO_PIN_DI6_BYP` are defined, mapping to the Arduino/RP2040 pins connected respectively to DI5 and DI6 bypassed (jumper in BYP position).
+
+A reference to the serial port connected to the RS-485 interface is available as `IONO_RS485`.    
+Usage example:
+```C++
+IONO_RS485.begin(19200, SERIAL_8N1);
+```
+
+Iono MKR and Iono RP need the TX-enable pin to be controlled when sending or receiving data, use the `serialTxEn()` method, e.g.:
+```C++
+Iono.serialTxEn(true);
+IONO_RS485.write(data);
+IONO_RS485.write(more_data);
+IONO_RS485.flush();
+Iono.serialTxEn(false);
+IONO_RS485.readBytes(buffer, length);
+```
 
 Following are the available methods:
 
@@ -97,7 +113,7 @@ The parameters passed to the callback function will correspond to the monitored 
 ```C++
 Iono.linkDiDo(uint8_t dix, uint8_t dox, uint8_t mode, unsigned long stableTime)
 ```
-This function can be used to link the state of a digital input (`DI1`...`DI6`) to a relay output (`DO1`...`DO6`).    
+This method can be used to link the state of a digital input (`DI1`...`DI6`) to a relay output (`DO1`...`DO6`).    
 
 The `mode` parameter can be set to:    
 `LINK_FOLLOW`: to have the relay closed when the input is high and open when low    
@@ -118,11 +134,20 @@ This method must be called periodically (inside the `loop()` function) if `subsc
 
 This method checks the inputs and calls the callback functions and performs the relay actions if required.
 
+### serialTxEn
+```C++
+Iono.serialTxEn(bool enabled)
+```
+This method shall be used on Iono MKR and Iono RP to control the TX-enable line of the RS-485 interface. If called on Iono Uno it has no effect.
+
+Call `Iono.serialTxEn(true)` before writing to the `IONO_RS485` serial. When incoming data is expected, call `Iono.serialTxEn(false)` before. Good practice is to call `Iono.serialTxEn(false)` as soon as data has been written and flushed to the serial port.
+
 ## Examples
 The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *Iono*.
 
-- [Glow](../blob/master/Iono/examples/Glow/Glow.ino) shows how to control the analog output, making the LED glow;
+- [Glow](../blob/master/Iono/examples/Glow/Glow.ino) shows how to control the analog output;
 - [ShaveAndAHaircut](../blob/master/Iono/examples/ShaveAndAHaircut/ShaveAndAHaircut.ino) shows how to play some music with Iono's relays;
 - [Subscribe](../blob/master/Iono/examples/Subscribe/Subscribe.ino) shows how to use the subscribe methods to monitor inputs;
-- [Link](../blob/master/Iono/examples/Link/Link.ino) shows how to use the linkDiDo function.
-- [RS485Echo](../blob/master/Iono/examples/RS485Echo/RS485Echo.ino) shows how to use the RS-485 interface.
+- [Link](../blob/master/Iono/examples/Link/Link.ino) shows how to use the linkDiDo function;
+- [RS485Echo](../blob/master/Iono/examples/RS485Echo/RS485Echo.ino) shows how to use the RS-485 interface;
+- [OneWireTempSens](../blob/master/Iono/examples/OneWireTempSens/OneWireTempSens.ino) shows how to read values from 1-Wire Dallas temperature sensors connected to Iono.
