@@ -1,5 +1,5 @@
 This sketch implements a fully functional standard Modbus TCP server, configurable via serial console, to monitor and control all I/O lines of Iono.    
-It is compatible with **Iono Arduino** + Arduino Ethernet or Arduino Uno WiFi Rev 2 and with **Iono MKR** + Arduino MKR WiFi 1010.
+It is compatible with **Iono Uno** + Arduino Ethernet or Arduino Uno WiFi Rev 2 and with **Iono MKR** + Arduino MKR WiFi 1010.
 
 You can find it [here](../blob/master/IonoModbusTcp/examples/IonoModbusTcp/IonoModbusTcp.ino).
 
@@ -38,7 +38,7 @@ WiFi Password: S3cr3tK3y
 
 This sketch does not support dynamically assigned (DHCP) addresses.
 
-With Iono Arduino Ethernet you need to manually enter the MAC address of the board, while with Iono MKR you need to specify the SSID and the password of the WiFi network to use.
+With Iono Uno Ethernet you need to manually enter the MAC address of the board, while with Iono MKR you need to specify the SSID and the password of the WiFi network to use.
 
 Enter `8` to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
 
