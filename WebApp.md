@@ -1,4 +1,4 @@
-This sketch implements a complete Web application to control, monitor and configure Iono Arduino with Uno Ethernet. It includes the [HTTP API](IonoWeb#http-api) for remote control.
+This sketch implements a complete Web application to control, monitor and configure Iono Uno with Arduino Ethernet. It includes the [HTTP API](IonoWeb#http-api) for remote control.
 
 You can find it [here](../blob/master/IonoWeb/examples/WebApp/WebApp.ino).
 
