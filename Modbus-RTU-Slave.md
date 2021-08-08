@@ -1,4 +1,4 @@
-This sketch implements a fully functional standard Modbus RTU slave, configurable via serial console, to monitor and control all I/O lines of the Iono Arduino and Iono MKR modules.
+This sketch implements a fully functional standard Modbus RTU slave, configurable via serial console, to monitor and control all I/O lines of the Iono Uno and Iono MKR modules.
 
 You can find the source code [here](../blob/master/IonoModbusRtu/examples/ModbusRtuApp/ModbusRtuApp.ino).
 
@@ -60,7 +60,7 @@ Device ID
 
 Use Modbus function Read Input Registers on register address 99 to read the ID of the module:
 
-* Iono Arduino: `0x10`
+* Iono Uno: `0x10`
 * Iono MKR: `0x20`
 
 Relays
