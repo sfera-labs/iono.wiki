@@ -1,6 +1,6 @@
 # ![iono](https://www.sferalabs.cc/wp-content/uploads/iono.600-300x88.png)
 
-This repository includes a set of Arduino libraries and examples to be used with Iono Arduino and Iono MKR.  
+This repository includes a set of Arduino libraries and examples to be used with Iono Uno and Iono MKR.  
 For more details about Iono visit:    
 https://www.sferalabs.cc/iono-arduino/    
 https://www.sferalabs.cc/iono-mkr/
