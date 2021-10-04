@@ -65,7 +65,7 @@ This method returns the average of `n` subsequent readings on the specified anal
 
 ### setBYP
 ```C++
-setBYP(uint8_t pin, bool value)
+Iono.setBYP(uint8_t pin, bool value)
 ```
 This function is only available and needed on Iono MKR, when using DI5 or DI6 as TTL line. Call this function in `setup()` and set `value` to `true` when the input is used as TTL (jumper in BYP position).
 
