@@ -60,7 +60,7 @@ Device ID
 
 Use Modbus function Read Input Registers on register address 99 to read the ID of the module:
 
-* Iono Arduino: `0x10`
+* Iono Uno: `0x10`
 * Iono MKR: `0x20`
 * Iono RP: `0x30`
 
