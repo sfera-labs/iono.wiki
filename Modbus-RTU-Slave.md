@@ -7,14 +7,11 @@ This app requires the [IonoModbusRtu library](IonoModbusRtu). Make sure to have 
 Console
 =======
 
-The configuration console can be accessed through Iono's RS-485 port or Arduino's USB port using any serial communication application (e.g. the Serial Monitor of the Arduino IDE).
+The configuration console can be accessed through Iono's RS-485 interface or USB port, using any serial communication application (e.g. the Serial Monitor of the Arduino IDE).
 
 Set the communication speed to 9600, 8 bits, no parity, no flow-control and connect the cable.
 
-When Iono is powered-up or reset, you can enter console mode by typing five or more consecutive space characters within 15 seconds from reset. If any other character is received, Iono will enter the normal Modbus RTU mode.
-
-Enter `0` to show the current configuration, `1` to `3` to set the serial port speed, serial port
-parity, and the Modbus address
+When Iono is powered-up or reset, you can enter console mode by sending five or more consecutive space characters within 15 seconds from reset. If any other character is received, Iono will enter the normal Modbus RTU mode.
 
 ```
 === Sfera Labs - Modbus RTU Slave configuration menu - vX.X ===
@@ -32,6 +29,9 @@ Parity: Even
 Modbus device address: 2
 Input/Output rules: - - - - - -
 ```
+
+Enter `0` to show the current configuration, `1` to `3` to set the serial port speed, serial port
+parity, and the Modbus address.
 
 Enter `4` to define the Input/Output rules. With these rules you can configure each one of the digital inputs to control the corresponding output relay. The rules string consists of six characters, where the leftmost character represents the rule for DI1/DO1 and the rightmost character for DI6/DO6 (for Iono MKR only the the first four rules apply).
 The possible rules are:
