@@ -48,7 +48,7 @@ The possible rules are:
 
 `-`: no rule - no control rule set for this relay.
 
-Enter `5` to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
+Enter `5` to review the configuration and confirm to save it. When the new configuration is saved, Iono will automatically reset and restart with the new configuration.
 
 The configuration is persisted in memory and retained across restarts and power cycles.
 
