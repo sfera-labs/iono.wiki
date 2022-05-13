@@ -1,4 +1,4 @@
-This sketch implements a fully functional standard Modbus RTU slave, configurable via serial console, to monitor and control all I/O lines of the Iono Uno, Iono MKR and Iono RP modules.
+This sketch implements a fully functional standard Modbus RTU slave, configurable via serial console and via Modbus, to monitor and control all I/O lines of the Iono Uno, Iono MKR and Iono RP modules.
 
 You can find the source code [here](../blob/master/IonoModbusRtu/examples/ModbusRtuApp/ModbusRtuApp.ino).
 
@@ -63,6 +63,26 @@ Use Modbus function Read Input Registers on register address 99 to read the ID o
 * Iono Uno: `0x10`
 * Iono MKR: `0x20`
 * Iono RP: `0x30`
+
+Configuration
+-------------
+
+Use function Write Single Register or Write Multiple Registers to set the new configuration parameters, then write `0xABCD` at address 3000 to save it.
+
+|Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|
+|----------------:|:---------:|-----------|:-:|---------|----|-----|
+|3000|1|write `0xABCD` to save the new configuration written in the registers below. This register can only be written individually, i.e. using function 6, or function 16 with a single data value. After positive response the unit is restarted and the new configuration is applied|w|6,16|unsigned short|n/a|
+|3001|1|Modbus unit address|r/w|3,6,16|unsigned short|1-247|
+|3002|1|Modbus baud rate:<br/>`1` = 1200<br/>`2` = 2400<br/>`3` = 4800<br/>`4` = 9600<br/>`5` = 19200<br/>`6` = 38400<br/>`7` = 57600<br/>`8` = 115200|r/w|3,6,16|unsigned short|1-8|
+|3003|1|Modbus parity:<br/>`1` = even<br/>`2` = odd<br/>`3` = none|r/w|3,6,16|unsigned short|1-3|
+|3004|1|DI1/DO1 rule (see below)|r/w|3,6,16|unsigned short|`'F'` (`0x46`), `'I'` (`0x49`), `'H'` (`0x48`), `'L'` (`0x4C`), `'T'` (`0x54`), `'-'` (`0x2D`)|
+|3005|1|DI2/DO2 rule (see below)|r/w|3,6,16|unsigned short|`'F'` (`0x46`), `'I'` (`0x49`), `'H'` (`0x48`), `'L'` (`0x4C`), `'T'` (`0x54`), `'-'` (`0x2D`)|
+|3006|1|DI3/DO3 rule (see below)|r/w|3,6,16|unsigned short|`'F'` (`0x46`), `'I'` (`0x49`), `'H'` (`0x48`), `'L'` (`0x4C`), `'T'` (`0x54`), `'-'` (`0x2D`)|
+|3007|1|DI4/DO4 rule (see below)|r/w|3,6,16|unsigned short|`'F'` (`0x46`), `'I'` (`0x49`), `'H'` (`0x48`), `'L'` (`0x4C`), `'T'` (`0x54`), `'-'` (`0x2D`)|
+|3008|1|DI5/DO5 rule (see below) - Iono Uno only|r/w|3,6,16|unsigned short|`'F'` (`0x46`), `'I'` (`0x49`), `'H'` (`0x48`), `'L'` (`0x4C`), `'T'` (`0x54`), `'-'` (`0x2D`)|
+|3009|1|DI6/DO6 rule (see below) - Iono Uno only|r/w|3,6,16|unsigned short|`'F'` (`0x46`), `'I'` (`0x49`), `'H'` (`0x48`), `'L'` (`0x4C`), `'T'` (`0x54`), `'-'` (`0x2D`)|
+
+For Input/Output rules (registers 3004 - 3009) the value corresponds to the ASCII value of the character representing the rule, as described above for the Console configuration.
 
 Relays
 ------
