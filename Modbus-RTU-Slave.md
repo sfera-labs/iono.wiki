@@ -1,4 +1,4 @@
-This sketch implements a fully functional standard Modbus RTU slave, configurable via serial console and via Modbus, to monitor and control all I/O lines of the Iono Uno, Iono MKR and Iono RP modules.
+This sketch implements a fully functional standard Modbus RTU slave, configurable via serial console and via Modbus, to monitor and control all I/O lines of the Iono Uno, Iono MKR and Iono RP modules. Moreover it allows for reading data from 1-Wire Dallas temperature sensors.
 
 You can find the source code [here](../blob/master/IonoModbusRtu/examples/ModbusRtuApp/ModbusRtuApp.ino).
 
