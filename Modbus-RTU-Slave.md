@@ -1,4 +1,4 @@
-This sketch implements a fully functional standard Modbus RTU slave, configurable via serial console and via Modbus, to monitor and control all I/O lines of the Iono Uno, Iono MKR and Iono RP modules. Moreover it allows for reading data from 1-Wire Dallas temperature sensors.
+This sketch implements a fully functional standard Modbus RTU slave, configurable via serial console and via Modbus, to monitor and control all I/O lines of the Iono Uno, Iono MKR and Iono RP modules. Moreover it allows for reading data from 1-Wire Dallas temperature sensors and Wiegand keypads and card readers.
 
 You can find the source code [here](../blob/master/IonoModbusRtu/examples/ModbusRtuApp/ModbusRtuApp.ino).
 
@@ -199,3 +199,19 @@ Temperature values are requested every 10 seconds and available at registers 510
 |6001-6064|1|devices' addresses bytes (DI6 bus)|r|3|unsigned short|0-255|n/a|
 |5101-5108|1|read temperature (DI5 bus)|r|4|signed short|device dependent. Error = -12700|&deg;C/100|
 |6101-6108|1|read temperature (DI6 bus)|r|4|signed short|device dependent. Error = -12700|&deg;C/100|
+
+Wiegand keypads and card readers
+--------------------------------
+
+Inputs DI5 and DI6 (with internal jumpers set to BYP position) can alternatively be used as Wiegand interface lines, DATA0 and DATA1 respectively.
+
+The Wiegand interface is enabled upon the first reading of register 8001.
+
+When new data is available on the interface, register 8001 is updated with the number of bits read. Reading register 8001 triggers the update of register 8002 with the read data; after a positive number is returned, subsequent reads will return `0` until new data is available. If `-1` is returned it indicates that data is currently being received so it will be shortly available.
+
+Register 8002 contains up to 64 bits split in 4 words, starting from the 16 least significant bits. Therefore, to collect Wiegand data, periodically read register 8001 and when a positive value is returned read the necessary number of words (or all 4) from register 8002.
+
+|Address (decimal)|Size [word]|Description|R/W|Functions|Type|
+|----------------:|:--------:|------------|:-:|---------|----|
+|8001|1|new data bits number|r|4|signed short|
+|8002|1|new data|r|4|bits|
