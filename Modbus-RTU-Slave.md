@@ -214,4 +214,16 @@ Register 8002 contains up to 64 bits split in 4 words, starting from the 16 leas
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|
 |----------------:|:--------:|------------|:-:|---------|----|
 |8001|1|new data bits number|r|4|signed short|
-|8002|1|new data|r|4|bits|
+|8002|1 - 4|new data|r|4|bits|
+|8010|1|latest noise event (see below), reset to 0 after read|r|4|unsigned short|
+
+Noise detected on the DATA0/DATA1 lines:
+
+|Noise value|Description|
+|:---------:|-----------|
+0 | No noise
+10 | Fast pulses on lines
+11 | Pulses interval too short
+12/13 | Concurrent movement on both DATA0/DATA1 lines (possibly short circuit between lines)
+14 | Pulse too short
+15 | Pulse too long
