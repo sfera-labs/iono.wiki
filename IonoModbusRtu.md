@@ -1,6 +1,6 @@
 This library provides functions to control and monitor Iono using the Modbus RTU protocol through its RS-485 port.
 
-To use this library, make sure to install its dependencies too: [arduino-modbus-rtu-slave](https://github.com/sfera-labs/arduino-modbus-rtu-slave), [OneWire](https://www.arduino.cc/reference/en/libraries/onewire/), [DallasTemperature](https://www.arduino.cc/reference/en/libraries/dallastemperature/).
+To use this library, make sure to install its dependencies too: [arduino-modbus-rtu-slave](https://github.com/sfera-labs/arduino-modbus-rtu-slave), [arduino-wiegand](https://github.com/sfera-labs/arduino-wiegand), [OneWire](https://www.arduino.cc/reference/en/libraries/onewire/), [DallasTemperature](https://www.arduino.cc/reference/en/libraries/dallastemperature/).
 
 The library provides the following methods:
 
