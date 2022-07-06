@@ -200,8 +200,8 @@ Temperature values are requested every 10 seconds and available at registers 510
 |5101-5108|1|read temperature (DI5 bus)|r|4|signed short|device dependent. Error = -12700|&deg;C/100|
 |6101-6108|1|read temperature (DI6 bus)|r|4|signed short|device dependent. Error = -12700|&deg;C/100|
 
-Wiegand keypads and card readers
---------------------------------
+Wiegand devices
+---------------
 
 Inputs DI5 and DI6 (with internal jumpers set to BYP position) can alternatively be used as Wiegand interface lines, DATA0 and DATA1 respectively.
 
