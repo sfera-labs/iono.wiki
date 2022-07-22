@@ -125,24 +125,24 @@ Use function Write Single Register to control the voltage output of AO1.
 Digital inputs
 --------------
 
-Digital inputs DI1 to DI6 can be read at two different address ranges, using function Read Discrete Inputs. Reading addresses 101 to 106 returns the value of the input pins filtered with a de-bounce function. This filter has a 25 ms time constant, so that a value change is reported only after being stable for at least 25 milliseconds.
+Digital inputs DI1 to DI6 can be read at two different address ranges, using function Read Discrete Inputs. Reading addresses 101 to 106 returns the value of the input pins filtered with a debounce function. This filter has a 25 ms time constant, so that a value change is reported only after being stable for at least 25 milliseconds.
 
-Reading addresses 111 to 116 returns the instantaneous value of the input pins, with no de-bounce filter applied.
+Reading addresses 111 to 116 returns the instantaneous value of the input pins, with no debounce filter applied.
 
 |Address (decimal)|Size [bit]|Description|R/W|Functions|
 |----------------:|:--------:|-----------|:-:|---------|
-|101|1|read digital input DI1 (with de-bounce)|r|2|
-|102|1|read digital input DI2 (with de-bounce)|r|2|
-|103|1|read digital input DI3 (with de-bounce)|r|2|
-|104|1|read digital input DI4 (with de-bounce)|r|2|
-|105|1|read digital input DI5 (with de-bounce)|r|2|
-|106|1|read digital input DI6 (with de-bounce)|r|2|
-|111|1|read digital input DI1 (no de-bounce)|r|2|
-|112|1|read digital input DI2 (no de-bounce)|r|2|
-|113|1|read digital input DI3 (no de-bounce)|r|2|
-|114|1|read digital input DI4 (no de-bounce)|r|2|
-|115|1|read digital input DI5 (no de-bounce)|r|2|
-|116|1|read digital input DI6 (no de-bounce)|r|2|
+|101|1|read digital input DI1 (with debounce)|r|2|
+|102|1|read digital input DI2 (with debounce)|r|2|
+|103|1|read digital input DI3 (with debounce)|r|2|
+|104|1|read digital input DI4 (with debounce)|r|2|
+|105|1|read digital input DI5 (with debounce)|r|2|
+|106|1|read digital input DI6 (with debounce)|r|2|
+|111|1|read digital input DI1 (no debounce)|r|2|
+|112|1|read digital input DI2 (no debounce)|r|2|
+|113|1|read digital input DI3 (no debounce)|r|2|
+|114|1|read digital input DI4 (no debounce)|r|2|
+|115|1|read digital input DI5 (no debounce)|r|2|
+|116|1|read digital input DI6 (no debounce)|r|2|
 
 Analog inputs and digital counters
 ----------------------------------
@@ -151,7 +151,7 @@ Use Modbus function Read Input Registers to read the values of analog inputs. Re
 
 Registers 211 to 214 and 311 to 314 contain the above values averaged on 32 subsequent readings.
 
-This sketch also implements counters on digital inputs. Reading input registers at address 1001 to 1006 returns unsigned short values from 0 to 65535. These counters are incremented by one (and rolled back to 0 after reaching 65535) on the positive rise of their respective inputs, after the de-bounce filter.
+This sketch also implements counters on digital inputs. Reading input registers at address 1001 to 1006 returns unsigned short values from 0 to 65535. These counters are incremented by one (and rolled back to 0 after reaching 65535) on the positive rise of their respective inputs, after the debounce filter.
 
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|Unit|
 |----------------:|:--------:|------------|:-:|---------|----|-----|----|
