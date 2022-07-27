@@ -55,10 +55,10 @@ The configuration is persisted in memory and retained across restarts and power 
 Modbus address tables and functions
 ===================================
 
-Device ID
----------
+Device model
+------------
 
-Use Modbus function Read Input Registers on register address 99 to read the ID of the module:
+Use Modbus function Read Input Registers on register address 99 to read the model ID of the device:
 
 * Iono Uno: `0x10`
 * Iono MKR: `0x20`
