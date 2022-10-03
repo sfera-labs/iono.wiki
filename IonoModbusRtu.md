@@ -23,10 +23,3 @@ This method must be called periodically (inside the `loop()` function) in order 
 
 ## Modbus address tables and functions
 Refer to the [Modbus RTU App documentation](Modbus-RTU-Slave#modbus-address-tables-and-functions).
-
-## Examples
-The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *IonoModbusRtu*.
-
-- [SimpleRtuSlave](../blob/master/IonoModbusRtu/examples/SimpleRtuSlave/SimpleRtuSlave.ino) simplest use of this library;
-- [ModbusRtuApp](../blob/master/IonoModbusRtu/examples/ModbusRtuApp/ModbusRtuApp.ino) implements a complete Modbus slave configurable via serial console. Read [here](Modbus-RTU-Slave) for more details.
-
