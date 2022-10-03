@@ -120,10 +120,3 @@ IonoWeb.subscribe(100, 0.1, "192.168.0.200", 8080, "/bar", 1, 1, 2, 3);
 The response will contain a JSON object with the current state as in [/api/state](#apistate).  
 
 The subscription will timeout after 60 seconds, so it must be renewed periodically.
-
-## Examples
-The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *IonoWeb*.
-
-- [API](../blob/master/IonoWeb/examples/API/API.ino) shows how to use the HTTP API;
-- [SubscribeWeb](../blob/master/IonoWeb/examples/SubscribeWeb/SubscribeWeb.ino) shows how to use the subscribe methods to monitor inputs;
-- [WebApp](../blob/master/IonoWeb/examples/WebApp/WebApp.ino) implements a complete Web application to control, monitor and configure iono. Read [here](WebApp) for more details.
