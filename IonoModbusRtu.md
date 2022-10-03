@@ -2,6 +2,11 @@ This library provides functions to control and monitor Iono using the Modbus RTU
 
 To use this library, make sure to install its dependencies too: [arduino-modbus-rtu-slave](https://github.com/sfera-labs/arduino-modbus-rtu-slave), [arduino-wiegand](https://github.com/sfera-labs/arduino-wiegand), [OneWire](https://www.arduino.cc/reference/en/libraries/onewire/), [DallasTemperature](https://www.arduino.cc/reference/en/libraries/dallastemperature/).
 
+Import the library in your sketch:
+```C++
+#include <IonoModbusRtuSlave.h>
+```
+
 The library provides the following methods:
 
 ### begin
