@@ -1,4 +1,4 @@
-This library provides functions to control and monitor Iono using the Modbus RTU protocol through its RS-485 port.
+This library provides functions to control and monitor Iono using the Modbus RTU protocol through its RS-485 port. Moreover it allows for reading data from 1-Wire Dallas temperature sensors and Wiegand devices (keypads, card readers, biometric readers, ...) connected to Iono.
 
 Import the library in your sketch:
 ```C++
