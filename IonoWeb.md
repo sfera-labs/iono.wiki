@@ -1,5 +1,10 @@
 This library provides functions to control and monitor Iono Ethernet via a HTTP-based API.
 
+Import the library in your sketch:
+```C++
+#include <IonoWeb.h>
+```
+
 The library provides the following methods:
 
 ### begin
