@@ -63,17 +63,17 @@ Iono.readAnalogAvg(uint8_t pin, int n)
 ```
 This method returns the average of `n` subsequent readings on the specified analog input.
 
-### setBYP
+### setBypass
 ```C++
-Iono.setBYP(uint8_t pin, bool value)
+Iono.setBypass(uint8_t pin, iono_pin_mode_t mode)
 ```
-This function is only available and needed on Iono MKR, when using DI5 or DI6 as TTL line. Call this function in `setup()` and set `value` to `true` when the input is used as TTL (jumper in BYP position).
+This method shall be called when using `DI5` and/or `DI6` as TTL-level I/O lines (i.e. the corresponding internal jumper is set in the bypass - BYP - position). Set `mode` to `INPUT` or `OUTPUT` to specify the line direction.
 
 ### write
 ```C++
 Iono.write(uint8_t pin, float value)
 ```
-This method writes the passed value to the specified pin.
+This method writes the passed value to the specified output pin.
 If the specified pin is a digital output (i.e. `DO1`...`DO6`) the accepted values are `HIGH` or `LOW`.
 If the specified pin is `AO1` the accepted values ranges from 0.0 to 10.0
 
@@ -100,7 +100,7 @@ The parameters passed to the callback function will correspond to the monitored 
 ```C++
 Iono.subscribeAnalog(uint8_t pin, unsigned long stableTime, float minVariation, Callback *callback)
 ```
-This method can be used to attach a callback method to the change of state of an analog input.
+This method can be used to attach a callback function to the change of state of an analog input.
 
 The `callback` parameter must point to a void function accepting two parameters: a uint8_t and a float; for instance:
 ```C++
