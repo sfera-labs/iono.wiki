@@ -89,7 +89,3 @@ DO1=f
 ```
 
 The library will reply "ok" upon success or "error" upon failure.
-
-## Example
-Refer to the [SimpleUDP](../blob/master/IonoUDP/examples/SimpleUDP/SimpleUDP.ino) example included in the library to see how to use it.  
-To open the example from the Arduino IDE go to the menu *File* > *Examples* > *IonoUDP* > *SimpleUDP*
