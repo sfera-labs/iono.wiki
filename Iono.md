@@ -141,13 +141,3 @@ Iono.serialTxEn(bool enabled)
 This method shall be used on Iono MKR and Iono RP to control the TX-enable line of the RS-485 interface. If called on Iono Uno it has no effect.
 
 Call `Iono.serialTxEn(true)` before writing to the `IONO_RS485` serial. When incoming data is expected, call `Iono.serialTxEn(false)` before. Good practice is to call `Iono.serialTxEn(false)` as soon as data has been written and flushed to the serial port.
-
-## Examples
-The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *Iono*.
-
-- [Glow](../blob/master/Iono/examples/Glow/Glow.ino) shows how to control the analog output;
-- [ShaveAndAHaircut](../blob/master/Iono/examples/ShaveAndAHaircut/ShaveAndAHaircut.ino) shows how to play some music with Iono's relays;
-- [Subscribe](../blob/master/Iono/examples/Subscribe/Subscribe.ino) shows how to use the subscribe methods to monitor inputs;
-- [Link](../blob/master/Iono/examples/Link/Link.ino) shows how to use the linkDiDo function;
-- [RS485Echo](../blob/master/Iono/examples/RS485Echo/RS485Echo.ino) shows how to use the RS-485 interface;
-- [OneWireTempSens](../blob/master/Iono/examples/OneWireTempSens/OneWireTempSens.ino) shows how to read values from 1-Wire Dallas temperature sensors connected to Iono.
