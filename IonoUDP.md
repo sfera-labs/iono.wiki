@@ -1,5 +1,10 @@
 This library provides functionalities to monitor and control a Iono Ethernet via a simple protocol employing UDP communication.
 
+Import the library in your sketch:
+```C++
+#include <IonoUDP.h>
+```
+
 The library provides the following methods:
 
 ### begin
