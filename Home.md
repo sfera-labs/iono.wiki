@@ -6,13 +6,13 @@ https://www.sferalabs.cc/product/iono-uno/
 https://www.sferalabs.cc/product/iono-mkr/    
 https://www.sferalabs.cc/product/iono-rp/    
 
-To install these libraries in your Arduino IDE (version 1.6.0 or newer):
-- Download the [latest release](../releases/latest) and unzip it
-- Check that the unzipped folder contains the library folders _Iono_, _IonoUDP_, _IonoWeb_, ...
+To install these libraries in your Arduino IDE (version 1.8.13 or newer):
+- [Download this repo](https://github.com/sfera-labs/iono/archive/refs/heads/master.zip)
 - Open the Arduino IDE
 - Go to the menu *Sketch* > *Include Library* > *Add .ZIP Library...*
-- You will be prompted to select the library to add; chose one of the library folders and repeat the process for each library you want to add
-- Restart the Arduino IDE
+- Select the downloaded zip file
+
+After installation you will see the example sketches under the menu *File* > *Examples* > *Iono Uno/MKR/RP*.
 
 ### Iono RP notes
 
