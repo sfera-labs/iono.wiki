@@ -48,7 +48,7 @@ After installation you will find the below listed examples and ready-to-use appl
 - [IonoMkrLoRaWAN](https://github.com/sfera-labs/iono/tree/master/examples/IonoMkrLoRaWAN): ready-to-use application for Iono MKR with Arduino MKR WAN to be used as a standard, configurable LoRaWAN device ([Documentation here](Iono-MKR-LoRaWAN))
 - [WebAPI](https://github.com/sfera-labs/iono/tree/master/examples/WebAPI): simple example showing how to setup the [Web API](IonoWeb#http-api) of the [IonoWeb](IonoWeb) library on Iono Uno with Arduino Ethernet
 - [WebSubscribe](https://github.com/sfera-labs/iono/tree/master/examples/WebSubscribe): simple example showing the usage of the subscribe functionality of the [IonoWeb](IonoWeb) library to receive HTTP calls upon I/O's changes on Iono Uno with Arduino Ethernet
-- [WebApp](https://github.com/sfera-labs/iono/tree/master/examples/WebApp): complete Web application, hosted ono Iono itself, to control, monitor and configure Iono Uno with Arduino Ethernet
+- [WebApp](https://github.com/sfera-labs/iono/tree/master/examples/WebApp): complete Web application, hosted ono Iono itself, to control, monitor and configure Iono Uno with Arduino Ethernet ([Documentation here](WebApp))
 - [UDPSimple](https://github.com/sfera-labs/iono/tree/master/examples/UDPSimple): simple example showing how to setup the UDP-based protocol  of the [IonoUDP](IonoUDP) library on Iono Uno with Arduino Ethernet
 
 ### Documentation
