@@ -1,5 +1,8 @@
 [This sketch](https://github.com/sfera-labs/iono/tree/master/examples/ModbusRtuApp) implements a fully functional standard Modbus RTU slave, configurable via serial console and via Modbus, to monitor and control all I/O lines of the Iono Uno, Iono MKR and Iono RP modules. Moreover it allows for reading data from 1-Wire Dallas temperature sensors and Wiegand devices (keypads, card readers, biometric readers, ...) connected to Iono.
 
+Dependencies:
+- [FlashStorage](https://www.arduino.cc/reference/en/libraries/flashstorage/) (tested with v0.7.1)
+
 ## Console
 
 The configuration console can be accessed through Iono's RS-485 interface or USB port, using any serial communication application (e.g. the Serial Monitor of the Arduino IDE).
