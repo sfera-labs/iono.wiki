@@ -1,6 +1,6 @@
-**[Home](Home)**
+**[Home](./)**
 
-**[Examples](Home#usage)**
+**[Examples](./#usage)**
 
 **Apps**
 - [Modbus RTU Slave](Modbus-RTU-Slave)
