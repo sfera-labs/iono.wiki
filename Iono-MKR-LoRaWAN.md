@@ -1,5 +1,3 @@
-# Iono MKR LoRaWAN
-
 [This sketch](https://github.com/sfera-labs/iono/tree/master/examples/IonoMkrLoRaWAN) turns [Iono MKR](https://www.sferalabs.cc/product/iono-mkr/) into a LoRaWAN Class A/C end-device, using ABP activation and sending data encoded with the Cayenne LPP format.
 
 This sketch includes the [CayenneLPP library](https://github.com/sabas1080/CayenneLPP) and the (modified) [MKRWAN library](https://github.com/arduino-libraries/MKRWAN).
