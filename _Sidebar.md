@@ -10,8 +10,8 @@
 - [Iono Ethernet WebApp](WebApp)
 
 **Other resources**
-- [Iono MKR LoRaNet](https://github.com/sfera-labs/iono-mkr-lora-net)
-- [Iono MKR LoRaBus - Modbus over LoRa](https://github.com/sfera-labs/lorabus-arduino)
+- <a href="https://github.com/sfera-labs/iono-mkr-lora-net" target="_blank">Iono MKR LoRaNet</a>
+- <a href="https://github.com/sfera-labs/lorabus-arduino" target="_blank">Iono MKR LoRaBus - Modbus over LoRa</a>
 
 **Libraries API**
 - [Iono](Iono)
