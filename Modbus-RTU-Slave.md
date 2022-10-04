@@ -49,9 +49,19 @@ The configuration is persisted in memory and retained across restarts and power 
 
 ## Modbus address tables and functions
 
+In the following, for the "Functions" column:    
+1 = Read coils    
+2 = Read discrete inputs    
+3 = Read holding registers    
+4 = Read input registers    
+5 = Write single coil    
+6 = Write single register    
+15 = Write multiple coils    
+16 = Write multiple registers    
+
 ### Configuration
 
-Use function Write Single Register (6) or Write Multiple Registers (16) to set the new configuration parameters, then write `0xABCD` at address 3000 to save it.
+Use function Write Single Register or Write Multiple Registers to set the new configuration parameters, then write `0xABCD` at address 3000 to save it.
 
 |Address (decimal)|Size [word]|Description|R/W|Functions|Type|Range|
 |----------------:|:---------:|-----------|:-:|---------|----|-----|
