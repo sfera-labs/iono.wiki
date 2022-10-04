@@ -35,6 +35,8 @@ After the first upload, the board will appear under the standard *Serial ports* 
 
 ## Usage
 
+### Examples and applications
+
 After installation you will find the below listed examples and ready-to-use applications under Arduino IDE's menu *File* > *Examples* > *Iono Uno/MKR/RP*.
 
 - [IonoIO](https://github.com/sfera-labs/iono/tree/master/examples/IonoIO): example showing how to configure and use Iono's I/O
