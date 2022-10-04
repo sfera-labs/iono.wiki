@@ -1,5 +1,3 @@
-# Iono MKR MQTT
-
 [This sketch](https://github.com/sfera-labs/iono/tree/master/examples/IonoMkrMQTT) turns [Iono MKR](https://www.sferalabs.cc/iono-mkr/) into an MQTT client.
 
 Dependencies:
