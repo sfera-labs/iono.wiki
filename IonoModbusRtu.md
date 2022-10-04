@@ -26,6 +26,18 @@ This method must be called periodically (inside the `loop()` function) in order 
 
 ## Modbus address tables and functions
 
+Refer to the following tables for the list of available registers and corresponding supported Modbus functions.
+
+For the "Functions" column:    
+1 = Read coils    
+2 = Read discrete inputs    
+3 = Read holding registers    
+4 = Read input registers    
+5 = Write single coil    
+6 = Write single register    
+15 = Write multiple coils    
+16 = Write multiple registers    
+
 ### Device model
 
 Use Modbus function Read Input Registers on register address 99 to read the model ID of the device:
