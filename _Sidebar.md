@@ -1,16 +1,20 @@
 **[Home](Home)**
 
-**Libraries**
-* [Iono](Iono)
-* [IonoModbusRtu](IonoModbusRtu)
-* [IonoUDP](IonoUDP)
-* [IonoWeb](IonoWeb)
-* [IonoLoRaNet](IonoLoRaNet)
+**[Examples](Home#usage)**
 
 **Apps**
-* [WebApp](WebApp)
-* [Modbus RTU Slave](Modbus-RTU-Slave)
-* [Modbus TCP Server](Modbus-TCP)
-* [LoRaWAN](https://github.com/sfera-labs/iono-mkr-lorawan)
-* [MQTT](https://github.com/sfera-labs/iono-mkr-mqtt)
-* [LoRaBus - Modbus over LoRa](https://github.com/sfera-labs/lorabus-arduino)
+- [Modbus RTU Slave](Modbus-RTU-Slave)
+- [Modbus TCP Server](Modbus-TCP)
+- [Iono MKR MQTT](Iono-MKR-MQTT)
+- [Iono MKR LoRaWAN](Iono-MKR-LoRaWAN)
+- [Iono Ethernet WebApp](WebApp)
+
+**Other resources**
+- [Iono MKR LoRaNet](https://github.com/sfera-labs/iono-mkr-lora-net)
+- [Iono MKR LoRaBus - Modbus over LoRa](https://github.com/sfera-labs/lorabus-arduino)
+
+**Libraries API**
+- [Iono](Iono)
+- [IonoModbusRtu](IonoModbusRtu)
+- [IonoWeb](IonoWeb)
+- [IonoUDP](IonoUDP)
