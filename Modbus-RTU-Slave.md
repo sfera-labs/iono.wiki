@@ -28,8 +28,7 @@ Modbus device address: 2
 Input/Output rules: - - - - - -
 ```
 
-Enter `0` to show the current configuration, `1` to `3` to set the serial port speed, serial port
-parity, and the Modbus address.
+Enter `0` to show the current configuration, `1` to set the serial port speed, `2` to set the serial port parity (Even - 1 stop bit, Odd - 1 stop bit, None - 2 stop bits), and `3` to set the unit's Modbus address.
 
 Enter `4` to define the Input/Output rules. With these rules you can configure each one of the digital inputs to control the corresponding output relay. The rules string consists of six characters, where the leftmost character represents the rule for DI1/DO1 and the rightmost character for DI6/DO6 (for Iono MKR only the the first four rules apply).
 The possible rules are:
