@@ -25,11 +25,14 @@ Install its dependencies:
 To use these libraries with Iono RP install the Raspberry Pi RP2040 Arduino core available here:    
 https://github.com/earlephilhower/arduino-pico
 
-Once installed, select "Generic RP2040" from the menu *Tools* > *Board* > *Raspberry Pi RP2040 Boards*.    
-You will see additional menu entries under *Tools*, set *Flash size* to 16MB (with or without FS) and leave the other entries unchanged.
+Once installed, go to the menu *Tools* > *Board* > *Raspberry Pi RP2040 Boards* and select "Generic RP2040" (end of the list).    
+You will see additional menu entries under the *Tools* menu, set:
+- *Flash size* to 16MB (with or without FS);
+- *Boot Stage 2* to "W25Q128JV QSPI /4";
+- leave the other entries unchanged.
 
 The first time you upload a sketch, you will need to hold the BOOTSEL button down while plugging the USB cable connected to your computer, then release the BOOTSEL button.    
-Hit the Arduino IDE's upload button, the sketch will be transferred and start to run.
+Select "UF2 Board" as upload Port then hit the Arduino IDE's upload button, the sketch will be transferred and start to run.
 
 After the first upload, the board will appear under the standard *Serial ports* list and will automatically reset and switch to bootloader mode when hitting the IDE's upload button as with any other Arduino boards.
 
