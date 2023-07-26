@@ -48,6 +48,7 @@ clientId: sensor1
 username: user
 password: pass
 roottopic: /iono-mkr/
+watchdog: F
 ```
 
 Copy the configuration lines to a text editor and edit the parameters:
@@ -73,6 +74,7 @@ Copy the configuration lines to a text editor and edit the parameters:
 - **username**: username used for connection authorization with the MQTT broker (max 100 chars)
 - **password**: password used for connection authorization with the MQTT broker (max 100 chars)
 - **roottopic**: root topic used as prefix to every MQTT publish topic and will topic. E.g.: if roottopic is '/iono-mkr/' and the device send a MQTT publish message on topic 'di1/val' (digital input 1) the whole topic will be '/iono-mkr/di1/val'. This field is not necessary for connection with the MQTT broker, if you don't want to use it remove this line entirely (don't leave this field empty)
+- **watchdog**: enable (`T`) or disable (`F`) Arduino's watchdog
  
 NOTE: the MQTT will message will be stored by the MQTT broker only if both **willtopic** field and **willpayload** field are set. If **roottopic** field is not set the default root topic in every publish message and will message will be '/'
 
