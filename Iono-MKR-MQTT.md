@@ -102,6 +102,7 @@ clientId: sensor1
 username: user
 password: pass
 roottopic: /iono-mkr/
+watchdog: F
 
 Confirm? (Y/N):
 
