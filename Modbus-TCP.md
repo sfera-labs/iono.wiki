@@ -1,5 +1,9 @@
 [This sketch](https://github.com/sfera-labs/iono/tree/master/examples/ModbusTcpServer) implements a fully functional standard Modbus TCP server, configurable via serial console, to monitor and control all I/O lines of Iono.    
-It is compatible with **Iono Uno** + Arduino Ethernet or Arduino Uno WiFi Rev 2 and with **Iono MKR** + Arduino MKR WiFi 1010.
+It is compatible with:
+- Iono Uno + Arduino Ethernet
+- Iono Uno + Arduino Uno WiFi Rev 2
+- Iono Uno + Arduino Uno R4 WiFi
+- Iono MKR + Arduino MKR WiFi 1010
 
 Console
 =======
@@ -14,13 +18,13 @@ Connect and send any character, the configuration console will be displayed:
 
 This sketch does not support dynamically assigned (DHCP) addresses.
 
-With Iono Uno Ethernet you need to manually enter the MAC address of the board, while with Iono MKR you need to specify the SSID and the password of the WiFi network to use.
+With Arduino Ethernet you need to manually enter the MAC address of the board, while with Arduino boards with WiFi you need to specify the SSID and the password of the WiFi network to use.
 
 Enter `8` to review the configuration and confirm to save it. When the new configuration is saved, Arduino will automatically reset and restart with the new configuration.
 
-From this point Iono will accept Modbus TCP requests on the standard 502 TCP/IP port on any Modbus address.
+From this point Iono will accept Modbus TCP requests on the standard 502 TCP/IP port on any Modbus unit address.
 
-The configuration is permanently stored in the Arduino’s EEPROM/Flash memory and retained across restarts and power cycles.
+The configuration is permanently stored in the Arduino's EEPROM/Flash memory and retained across restarts and power cycles.
 
 After the first configuration the console will also be available via Telnet connecting to port 23 on the assigned IP.
 
