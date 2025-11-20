@@ -9,6 +9,8 @@ https://www.sferalabs.cc/product/iono-rp/
 
 ## Installation
 
+Search `Iono` in the Library Manager of the Arduino IDE or install it manually:
+
 - [Download this repo](https://github.com/sfera-labs/iono/archive/refs/heads/master.zip)
 - Open the Arduino IDE
 - Go to the menu *Sketch* > *Include Library* > *Add .ZIP Library...*
